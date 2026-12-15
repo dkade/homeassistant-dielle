@@ -31,8 +31,8 @@ def _allow_loopback_sockets(request):
     plugin blocks them globally when it is installed."""
     try:
         request.getfixturevalue("socket_enabled")
-    except Exception:  # noqa: BLE001 - pytest-socket not installed: nothing to unblock
-        pass
+    except Exception as err:  # noqa: BLE001 - pytest-socket not installed: nothing to unblock
+        print(f"socket fixture unavailable ({err}); sockets stay as configured")
 
 
 custom_components = __import__("custom_components")
