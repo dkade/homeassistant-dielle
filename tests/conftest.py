@@ -16,14 +16,23 @@ sys.path.insert(0, str(ROOT))  # makes custom_components.dielle importable
 
 # pytest_homeassistant_custom_component redirects the `custom_components`
 # namespace to its own testing_config; re-add our integration directory.
-pytest_plugins = "pytest_homeassistant_custom_component"
+try:
+    import pytest_homeassistant_custom_component  # noqa: F401
+    _HAS_HA_TEST_PLUGIN = True
+except ImportError:  # CI / plain dev environments: HA tests are skipped
+    _HAS_HA_TEST_PLUGIN = False
+else:
+    pytest_plugins = "pytest_homeassistant_custom_component"
 
 
 @pytest.fixture(autouse=True)
-def _allow_loopback_sockets(socket_enabled):
+def _allow_loopback_sockets(request):
     """The simulator and library tests need loopback sockets; the HA test
-    plugin blocks them globally."""
-    return
+    plugin blocks them globally when it is installed."""
+    try:
+        request.getfixturevalue("socket_enabled")
+    except Exception:  # noqa: BLE001 - pytest-socket not installed: nothing to unblock
+        pass
 
 
 custom_components = __import__("custom_components")

@@ -43,27 +43,24 @@ def categorise_error(err: Exception) -> str:
     return "unknown"
 
 
-def load_bundled_filemap(source: str = "bundled"):
-    """Load the bundled Zefiro 70 model profile (filemaps/zefiro70.json)."""
-    from .pydielle.filemap import load_json
-
-    path = Path(__file__).parent / BUNDLED_FILEMAP_PATH
-    return load_json(path.read_text(), source=source)
-
-
 from pathlib import Path
+
+
+def get_filemap_text(config: dict[str, Any] | None = None) -> str:
+    """The user's filemap if provided, else the bundled model profile."""
+    if config and config.get("filemap_json"):
+        return config["filemap_json"]
+    return (Path(__file__).parent / BUNDLED_FILEMAP_PATH).read_text()
 
 
 def load_local_client(config: dict[str, Any]) -> DielleClient | None:
     if not config.get("host"):
         return None
-    filemap_json = config.get("filemap_json")
-    if not filemap_json:
-        # default to the bundled model profile when the user gave none
-        try:
-            filemap_json = (Path(__file__).parent / BUNDLED_FILEMAP_PATH).read_text()
-        except OSError:
-            filemap_json = None
+    filemap_json = None
+    try:
+        filemap_json = get_filemap_text(config)
+    except OSError:
+        filemap_json = None
     return DielleClient(
         host=config["host"],
         port=int(config.get("port", 80)),
@@ -146,8 +143,10 @@ async def poll_cloud(config: dict[str, Any]) -> dict[str, Any]:
     # positional batch: record i <-> the i-th flag_server register of the
     # filemap (services.js:1040; confirmed against the device's realTime
     # payload: Values[0]=0310, Values[1]=030C81, Values[2]=0312FFFF, ...)
+    from .pydielle.filemap import load_json
+
     try:
-        fm = load_bundled_filemap()
+        fm = load_json(get_filemap_text(config), source="cloud_poll")
     except DielleError:
         fm = None
     server_codes = fm.server_codes if fm else []

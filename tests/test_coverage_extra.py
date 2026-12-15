@@ -12,9 +12,10 @@ async def test_read_capabilities_against_simulator(simulator_factory, synthetic_
     sim = await simulator_factory()
     client = DielleClient("127.0.0.1", sim.port, filemap=parse(synthetic_filemap), response_timeout=2.0)
     result = await client.read_capabilities()
-    # state + error + 2 allowlisted monitoring params (Mistero excluded, unblock excluded)
+    # state + error + all non-excluded vendor registers
     assert set(result) == {
         "80_Stato", "79_Errore", "76_Temperatura fumi", "6_Temperatura ambiente",
+        "999_Mistero",
     }
 
 

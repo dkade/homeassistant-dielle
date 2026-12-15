@@ -5,6 +5,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
+pytest.importorskip(
+    "pytest_homeassistant_custom_component",
+    reason="homeassistant test plugin not installed",
+)
+
 
 def test_manifest_valid():
     manifest = json.loads(Path("custom_components/dielle/manifest.json").read_text())

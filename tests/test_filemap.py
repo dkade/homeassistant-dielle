@@ -74,8 +74,9 @@ class TestCapabilities:
         assert any(c.kind == "error" for c in caps)
         # unblock/safety never exposed
         assert not any("Sblocco" in l for l in labels)
-        # unknown label NOT auto-exposed
-        assert "999_Mistero" not in labels
+        # non-excluded vendor registers are exposed as generic parameters
+        assert "999_Mistero" in labels
+        assert any(c.kind == "parameter" and c.label == "999_Mistero" for c in caps)
         # non-server entries not exposed
         assert "124_Rotazione" not in labels
 

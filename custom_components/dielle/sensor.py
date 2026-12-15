@@ -101,7 +101,8 @@ class DielleFilemapSensor(CoordinatorEntity, SensorEntity):
         super().__init__(coordinator)
         self._cap = cap
         self._attr_unique_id = f"{entry.entry_id}_fm_{cap.code}"
-        self._attr_name = cap.label
+        # explicit English name (strip the vendor's numeric prefix)
+        self._attr_name = cap.label.split("_", 1)[1] if "_" in cap.label and cap.label.split("_", 1)[0].isdigit() else cap.label
         if cap.unit in ("C", "°C"):
             self._attr_device_class = SensorDeviceClass.TEMPERATURE
             self._attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
@@ -113,10 +114,15 @@ class DielleFilemapSensor(CoordinatorEntity, SensorEntity):
     @property
     def native_value(self):
         data = self.coordinator.data or {}
-        values = (data.get("extras") or {}).get(self._cap.label)
-        if not values:
+        rec = (data.get("extras") or {}).get(self._cap.label)
+        if not rec:
             return None
-        return values[0]
+        fields = rec.get("fields", {}) if isinstance(rec, dict) else {}
+        # extract the value from whichever record shape the register answers with
+        for key in ("valore", "temperatura", "stato", "var_stato"):
+            if key in fields:
+                return fields[key]
+        return None
 
 
 async def async_setup_entry(hass, entry, async_add_entities):

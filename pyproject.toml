@@ -20,7 +20,6 @@ where = ["src"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
-addopts = "--allow-hosts=127.0.0.1,localhost,255.255.255.255"
 
 [tool.ruff]
 line-length = 100
