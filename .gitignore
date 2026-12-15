@@ -5,17 +5,17 @@
 token*
 
 # Proprietary binaries and extracted app code
-apk/
+/research/apk/
 *.apk
-captures/
+/research/captures/
 *.har
 *.mitm
 *.pcap
-extracted/
-decompiled/
+/research/extracted/
+/research/decompiled/
 
 # Upstream third-party repositories (inspected, never copied from or published)
-research/upstream/
+/research/upstream/
 
 # Python
 __pycache__/
@@ -28,6 +28,7 @@ __pycache__/
 
 __pycache__/
 
-# real device filemaps (proprietary)
-filemaps/
-research/filemaps/
+# real device filemaps (proprietary) — anchored so the bundled
+# custom_components/dielle/filemaps/ profile stays tracked
+/research/filemaps/
+/filemaps/
