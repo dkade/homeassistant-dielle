@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dielle / 4Heat controller",
+        "description": "Configure local read-only monitoring. The controller must be reachable on your LAN. A model filemap is optional; without one only basic status entities are created.",
+        "data": {
+          "host": "Controller IP address",
+          "port": "TCP port",
+          "device_id": "Device id (optional, used as the stable identifier)",
+          "protocol_family": "Protocol family",
+          "filemap_json": "Model filemap (JSON, optional)",
+          "validate_now": "Test the connection now (one read-only poll)"
+        }
+      },
+      "init": {
+        "title": "Dielle options",
+        "data": {
+          "host": "Controller IP address",
+          "update_interval": "Update interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "unreachable": "The controller could not be reached. Check the IP address and your network.",
+      "invalid_filemap": "The filemap is not valid JSON or does not match the expected structure.",
+      "unsupported_family": "This controller uses a protocol family this integration cannot speak yet.",
+      "timeout": "The controller did not answer in time.",
+      "malformed_response": "The controller answered with an unexpected message.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temp_princ": "Room temperature",
+      "temp_sec": "Secondary temperature",
+      "condition": "Operating condition",
+      "state": "Controller state",
+      "error": "Alarm",
+      "alarm": "Alarm active"
+    },
+    "binary_sensor": {
+      "alarm": "Alarm active"
+    }
+  }
+}

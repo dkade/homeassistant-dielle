@@ -1,0 +1,80 @@
+name: dielle-research
+
+services:
+
+  android:
+    image: budtmo/docker-android:emulator_14.0
+    container_name: dielle-android
+    restart: "no"
+    environment:
+      EMULATOR_DEVICE: "Samsung Galaxy S10"
+      WEB_VNC: "true"
+    devices:
+      - /dev/kvm:/dev/kvm
+    group_add:
+      - "992"   # host kvm group, so androidusr can open /dev/kvm
+    cap_add:
+      - NET_ADMIN   # iptables redirect for transparent TLS interception
+    ports:
+      - "127.0.0.1:6080:6080"
+    volumes:
+      - android-data:/home/androidusr
+      - ./research:/research
+    shm_size: 2gb
+    cpus: 4
+    mem_limit: 8g
+    networks:
+      - research
+
+  mitmproxy:
+    image: mitmproxy/mitmproxy:latest
+    container_name: dielle-mitmproxy
+    restart: "no"
+    command:
+      - mitmweb
+      - --listen-host
+      - "0.0.0.0"
+      - --listen-port
+      - "8080"
+      - --web-host
+      - "0.0.0.0"
+      - --web-port
+      - "8081"
+      - --set
+      - "web_password=${MITM_PASSWORD:?Set MITM_PASSWORD in .env}"
+      - --set
+      - "hardump=/research/captures/dielle.mitm"
+      - -s
+      - /tools/dielle_capture.py
+    ports:
+      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - mitmproxy-data:/home/mitmproxy/.mitmproxy
+      - ./research:/research
+      - ./tools:/tools:ro
+    networks:
+      - research
+
+  tools:
+    image: python:3.13-slim
+    container_name: dielle-tools
+    restart: "no"
+    working_dir: /research
+    command: sleep infinity
+    user: root
+    network_mode: host
+    volumes:
+      - ./research:/research
+      - /dev/bus/usb:/dev/bus/usb
+      - adb-data:/root/.android
+    device_cgroup_rules:
+      - "c 189:* rmw"
+networks:
+  research:
+    driver: bridge
+
+volumes:
+  android-data:
+  mitmproxy-data:
+  adb-data:

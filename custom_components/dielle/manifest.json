@@ -1,0 +1,13 @@
+{
+  "domain": "dielle",
+  "name": "Dielle",
+  "codeowners": ["@dielle-research"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/YOUR_ACCOUNT/dielle-research",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/YOUR_ACCOUNT/dielle-research/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

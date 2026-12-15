@@ -1,0 +1,30 @@
+{
+  "_provenance": "Zefiro 70 filemap config-<device>.map (pulled from the researcher's own paired app instance, 2026-12-15); identifiers redacted; the filemap itself stays in gitignored research/filemaps/",
+  "protocol_family": "2ways",
+  "registers": {
+    "main_values": "0310",
+    "module_info": "030C81",
+    "exhaust_temp": "0312FFFF",
+    "room_temp": "0312FFF7",
+    "remote_room_temp": "0312FFE0",
+    "airflow_pct": "0312FFED",
+    "combustion_power": "030E016C",
+    "heating_power": "030E023F",
+    "ducted_power_1": "030E0266",
+    "ducted_power_2": "030E027E",
+    "cleaning_counter": "0312FFDE",
+    "service_counter": "0312FFDF",
+    "target_setpoint": "0312005A",
+    "remote_zone_1": "03120058",
+    "remote_zone_2": "03120059"
+  },
+  "on_off_frames": {
+    "on": "05040000",
+    "off": "05050000"
+  },
+  "limits": {
+    "temp_min": 10,
+    "temp_max": 40,
+    "power_levels": 6
+  }
+}

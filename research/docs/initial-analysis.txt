@@ -1,0 +1,105 @@
+# Dielle APP — Phase 001 initial analysis
+
+Generated: 2026-12-15. Tooling: stdlib-only Python (research/src/axml_parser.py),
+unzip/zipinfo/xxd on the host. No additional software was installed.
+
+## 1. Application identity (decoded from AndroidManifest.xml)
+
+Source: research/docs/AndroidManifest.decoded.xml (decoded by research/src/axml_parser.py).
+
+- package: com.ionicframework.dielle389999
+- versionName: 0.9.1
+- versionCode: 2016127124
+- compileSdkVersion: 36 (codename "16"), platformBuildVersionCode 36 / "16"
+- minSdkVersion: 21 (Android 5.0)
+- targetSdkVersion: 36
+- hardwareAccelerated: true
+- networkSecurityConfig: resource 0x7f110003 (a network security config IS referenced;
+  the referenced XML resource lives in the resource table, not yet decoded)
+- Cordova widget config (research/docs/config.decoded.xml): id com.ionicframework.dielle389999,
+  version 0.9.1, android-versionCode 2016127124, author email info@dielleitalia.it
+  (http://dielleitalia.it/), widget description "App for DiElle Heat devices.",
+  publisher string "Dielle SPA" (binary string pool of res/xml/config.xml).
+
+## 2. Framework (verified, with file evidence)
+
+The app is an Ionic 1 / AngularJS 1.x hybrid wrapped in Apache Cordova:
+
+- assets/www/cordova.js (67120 B) and assets/www/cordova_plugins.js (17303 B)
+- assets/www/lib/ionic/, lib/angular-translate/, lib/ionic-datepicker/,
+  lib/ionic-material, lib/ion-md-input, lib/jquery (1.9.1), lib/jquery.mobile-1.3.2,
+  lib/mobiscroll, lib/Chart.js + angular-chart.js, lib/protobuf.min.js,
+  lib/crypto-js/ (aes, tripledes, rc4, md5, sha* family, hmac, pbkdf2, evpkdf,
+  mode-*/pad-*/enc-*), ngCordova/ionic.cloud
+- root Angular module: angular.module('starter', [...]) at assets/www/js/app.js:7
+- app code sizes: app.js 33367 B, controllers.js 1235513 B (26903 lines),
+  services.js 82953 B, tcp-services.js 1571 B, language.js 373795 B
+- Web payload: 362 .js, 111 .scss, 75 .png, 48 .html, 32 .json, 8 .proto files
+- No native libraries: find -name "*.so" returns nothing; single classes.dex
+
+## 3. Android permissions (decoded manifest)
+
+Dangerous/notable: INTERNET, ACCESS_WIFI_STATE, CHANGE_WIFI_STATE,
+ACCESS_NETWORK_STATE, CHANGE_NETWORK_STATE, ACCESS_COARSE_LOCATION,
+ACCESS_FINE_LOCATION, BLUETOOTH + BLUETOOTH_ADMIN (maxSdkVersion=30),
+BLUETOOTH_SCAN (usesPermissionFlags=neverForLocation 0x00010000),
+BLUETOOTH_CONNECT, POST_NOTIFICATIONS, WAKE_LOCK, READ/WRITE_EXTERNAL_STORAGE.
+Uses-feature: android.hardware.location.gps (required=true).
+Custom permission: com.ionicframework.dielle389999.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION.
+
+## 4. Network surfaces (static evidence only; no traffic captured)
+
+### 4.1 Cloud backend
+- Primary: https://wifi4heat.azurewebsites.net (150 references in JS)
+  - Auth: POST /Token, grant_type=password (app.js ~560-680);
+    credentials cached on disk as config-user.map in cordova.file.dataDirectory.
+    SECURITY NOTE: app.js logs plaintext credentials:
+    console.log("loggato "+dati.Email+" "+dati.Password)
+  - Device APIs: api/devices/command, api/devices/cron, api/devices/summary,
+    api/devices/realTime, api/devices/RemoteSupportFlag, api/devices/updateaddress,
+    api/Devices/* (Customer, Details, DetailsCustomer, DeviceLiteType, FileMap,
+    History, NotificationErrors, Summary, SummaryClosed), api/DeviceTypes/*,
+    api/users/* (connect, Disconnect, ResetPassword, SetLanguage, Register,
+    RemoveAccount, UserInfoUpdate, ChangeNotificationSettings)
+- Push: https://wifi4heat.servicebus.windows.net/wifi4heat/installations/
+  87b2fc8a-f8ba-4037-9e5b-535c32459693 (hard-coded installation id, app.js:350)
+- Third-party clouds integrated in the same app: api.momit.com:8443,
+  my.tado.com, api.netatmo.com, api.openweathermap.org, ipinfo.io
+
+### 4.2 Local network (LAN) control — the relevant surface for HA integration
+- Transport: raw TCP via chrome.sockets.tcp (cordova-plugin-chrome-apps-sockets-tcp),
+  wrapped by assets/www/js/tcp-services.js factory "tcpServices" (single method
+  sendPacket; 5000 ms hard timeout; chrome.sockets.udp also bundled)
+- Call sites: $rootScope.inviaTcp(ip, 80, cmd) at controllers.js:2044 and
+  inviaTcp2 at controllers.js:2136; invoked from controllers.js lines
+  232, 302, 952, 1331, 1874, 1927, 1936, 1960, 1990, 2006, ...
+- Stove IP comes from $rootScope.elencocaldaie; port 80
+- Wire format: plaintext JSON array text, e.g. ["FWE","0"], ["FWE","1","STATO"],
+  ["RST","0"], ["CCS",<counter>,<period>,<sub-command>]
+- Command verbs observed (count in controllers.js): SEC 21, RST 7, CCG 7, FWE 6,
+  REF 5, CCS 5, ESP 4, DHCP 4, ORA 3, GIRI 3, COR 3, TOU 2, OFF 2, ECO 2, CFG 2,
+  SEL 1, OTA 1, ON 1, OK 1, KO 1, IT 1, HOME 1, AWAY 1
+- Discovery/support plugins bundled: WifiWizard, HotSpotPlugin, networkinterface,
+  cordova-plugin-network-information
+
+### 4.3 Crypto
+- lib/crypto-js is bundled but no call site has been confirmed yet (unknown).
+
+## 5. Docker / ADB verification status (BLOCKED)
+
+- docker: snap-installed, Docker Compose v5.7.2. `docker ps` and
+  `sudo -n docker ps` fail (permission denied / interactive auth required).
+  Commands a human must run: `sudo docker compose up -d` in the repo root.
+- adb: not present on the host; the containerised tools service (python:3.13-slim,
+  network_mode host, /dev/bus/usb mounted) is the intended path, blocked by sudo.
+- No device was modified; no network capture was taken (per scope).
+
+## 6. Integrity records
+
+- research/docs/apk-sha256.txt re-verified: all 4 APKs OK (base.apk 19506042 B,
+  sha256 667555278615d7fe045067743d07576dfbf0a37193378e384a655821af4a633d; see file
+  for the three split APKs).
+- Decoded XML evidence: research/docs/AndroidManifest.decoded.xml,
+  research/docs/config.decoded.xml
+- Parser: research/src/axml_parser.py (stdlib only; decodes both UTF-16LE and
+  UTF-8 string pools; verified against both binary XML files above)

@@ -1,0 +1,240 @@
+<manifest versionCode="2016127124" versionName="0.9.1" hardwareAccelerated="true" compileSdkVersion="36" compileSdkVersionCodename="16" requiredSplitTypes="base__density" splitTypes="" package="com.ionicframework.dielle389999" platformBuildVersionCode="36" platformBuildVersionName="16">
+  <uses-sdk minSdkVersion="21" targetSdkVersion="36">
+  </uses-sdk>
+  <supports-screens anyDensity="true" smallScreens="true" normalScreens="true" largeScreens="true" resizeable="true" xlargeScreens="true">
+  </supports-screens>
+  <uses-permission name="android.permission.INTERNET">
+  </uses-permission>
+  <queries>
+    <intent>
+      <action name="android.media.action.IMAGE_CAPTURE">
+      </action>
+    </intent>
+  </queries>
+  <uses-permission name="android.permission.ACCESS_WIFI_STATE">
+  </uses-permission>
+  <uses-permission name="android.permission.WRITE_EXTERNAL_STORAGE">
+  </uses-permission>
+  <uses-permission name="android.permission.READ_EXTERNAL_STORAGE">
+  </uses-permission>
+  <uses-permission name="android.permission.ACCESS_NETWORK_STATE">
+  </uses-permission>
+  <uses-permission name="android.permission.CHANGE_WIFI_STATE">
+  </uses-permission>
+  <uses-permission name="android.permission.CHANGE_NETWORK_STATE">
+  </uses-permission>
+  <uses-permission name="android.permission.ACCESS_COARSE_LOCATION">
+  </uses-permission>
+  <uses-permission name="android.permission.ACCESS_FINE_LOCATION">
+  </uses-permission>
+  <uses-feature name="android.hardware.location.gps" required="true">
+  </uses-feature>
+  <uses-permission name="android.permission.BLUETOOTH" maxSdkVersion="30">
+  </uses-permission>
+  <uses-permission name="android.permission.BLUETOOTH_ADMIN" maxSdkVersion="30">
+  </uses-permission>
+  <uses-permission name="android.permission.BLUETOOTH_SCAN" usesPermissionFlags="0x00010000">
+  </uses-permission>
+  <uses-permission name="android.permission.BLUETOOTH_CONNECT">
+  </uses-permission>
+  <uses-permission name="android.permission.POST_NOTIFICATIONS">
+  </uses-permission>
+  <uses-permission name="android.permission.WAKE_LOCK">
+  </uses-permission>
+  <uses-permission name="com.google.android.c2dm.permission.RECEIVE">
+  </uses-permission>
+  <uses-permission name="com.sec.android.provider.badge.permission.READ">
+  </uses-permission>
+  <uses-permission name="com.sec.android.provider.badge.permission.WRITE">
+  </uses-permission>
+  <uses-permission name="com.htc.launcher.permission.READ_SETTINGS">
+  </uses-permission>
+  <uses-permission name="com.htc.launcher.permission.UPDATE_SHORTCUT">
+  </uses-permission>
+  <uses-permission name="com.sonyericsson.home.permission.BROADCAST_BADGE">
+  </uses-permission>
+  <uses-permission name="com.sonymobile.home.permission.PROVIDER_INSERT_BADGE">
+  </uses-permission>
+  <uses-permission name="com.anddoes.launcher.permission.UPDATE_COUNT">
+  </uses-permission>
+  <uses-permission name="com.majeur.launcher.permission.UPDATE_BADGE">
+  </uses-permission>
+  <uses-permission name="com.huawei.android.launcher.permission.CHANGE_BADGE">
+  </uses-permission>
+  <uses-permission name="com.huawei.android.launcher.permission.READ_SETTINGS">
+  </uses-permission>
+  <uses-permission name="com.huawei.android.launcher.permission.WRITE_SETTINGS">
+  </uses-permission>
+  <uses-permission name="android.permission.READ_APP_BADGE">
+  </uses-permission>
+  <uses-permission name="com.oppo.launcher.permission.READ_SETTINGS">
+  </uses-permission>
+  <uses-permission name="com.oppo.launcher.permission.WRITE_SETTINGS">
+  </uses-permission>
+  <uses-permission name="me.everything.badger.permission.BADGE_COUNT_READ">
+  </uses-permission>
+  <uses-permission name="me.everything.badger.permission.BADGE_COUNT_WRITE">
+  </uses-permission>
+  <permission name="com.ionicframework.dielle389999.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" protectionLevel="0x00000002">
+  </permission>
+  <uses-permission name="com.ionicframework.dielle389999.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION">
+  </uses-permission>
+  <application label="<type=0x01 data=0x7f0e001d>" icon="<type=0x01 data=0x7f0c0000>" hardwareAccelerated="true" supportsRtl="true" extractNativeLibs="true" networkSecurityConfig="<type=0x01 data=0x7f110003>" appComponentFactory="androidx.core.app.CoreComponentFactory">
+    <activity theme="<type=0x01 data=0x7f0f0100>" label="<type=0x01 data=0x7f0e001b>" name="com.ionicframework.dielle389999.MainActivity" exported="true" launchMode="1" screenOrientation="1" configChanges="0x00000ff4" windowSoftInputMode="0x00000010">
+      <intent-filter label="<type=0x01 data=0x7f0e0043>">
+        <action name="android.intent.action.MAIN">
+        </action>
+        <category name="android.intent.category.LAUNCHER">
+        </category>
+      </intent-filter>
+      <intent-filter>
+        <action name="android.net.conn.CONNECTIVITY_CHANGE">
+        </action>
+      </intent-filter>
+      <intent-filter>
+        <action name="android.intent.action.VIEW">
+        </action>
+        <category name="android.intent.category.DEFAULT">
+        </category>
+        <category name="android.intent.category.BROWSABLE">
+        </category>
+        <data scheme="com.ionicframework.wifi4heat">
+        </data>
+      </intent-filter>
+      <intent-filter>
+        <action name="android.intent.action.VIEW">
+        </action>
+        <category name="android.intent.category.DEFAULT">
+        </category>
+        <category name="android.intent.category.BROWSABLE">
+        </category>
+        <data scheme=" " host=" " pathPrefix="/">
+        </data>
+      </intent-filter>
+      <intent-filter>
+        <action name="android.intent.action.VIEW">
+        </action>
+        <category name="android.intent.category.DEFAULT">
+        </category>
+        <category name="android.intent.category.BROWSABLE">
+        </category>
+        <data scheme="com.ionicframework.dielle389999" host="oauth_callback">
+        </data>
+      </intent-filter>
+    </activity>
+    <provider name="androidx.core.content.FileProvider" exported="false" authorities="com.ionicframework.dielle389999.cdv.core.file.provider" grantUriPermissions="true">
+      <meta-data name="android.support.FILE_PROVIDER_PATHS" resource="<type=0x01 data=0x7f110000>">
+      </meta-data>
+    </provider>
+    <receiver name="nl.xservices.plugins.ShareChooserPendingIntent" enabled="true" exported="true">
+      <intent-filter>
+        <action name="android.intent.action.SEND">
+        </action>
+      </intent-filter>
+    </receiver>
+    <provider name="nl.xservices.plugins.FileProvider" exported="false" authorities="com.ionicframework.dielle389999.sharing.provider" grantUriPermissions="true">
+      <meta-data name="android.support.FILE_PROVIDER_PATHS" resource="<type=0x01 data=0x7f110005>">
+      </meta-data>
+    </provider>
+    <provider name="androidx.core.content.FileProvider" exported="false" authorities="com.ionicframework.dielle389999.provider" grantUriPermissions="true">
+      <meta-data name="android.support.FILE_PROVIDER_PATHS" resource="<type=0x01 data=0x7f110004>">
+      </meta-data>
+    </provider>
+    <service name="by.chemerisuk.cordova.firebase.FirebaseMessagingPluginService" exported="false">
+      <intent-filter>
+        <action name="com.google.firebase.MESSAGING_EVENT">
+        </action>
+      </intent-filter>
+    </service>
+    <meta-data name="com.google.firebase.messaging.default_notification_channel_id" value="default">
+    </meta-data>
+    <provider name="androidx.core.content.FileProvider" exported="false" authorities="com.ionicframework.dielle389999.provider" grantUriPermissions="true">
+      <meta-data name="android.support.FILE_PROVIDER_PATHS" resource="<type=0x01 data=0x7f110004>">
+      </meta-data>
+    </provider>
+    <provider name="androidx.core.content.FileProvider" exported="false" authorities="com.ionicframework.dielle389999.provider" grantUriPermissions="true">
+      <meta-data name="android.support.FILE_PROVIDER_PATHS" resource="<type=0x01 data=0x7f110004>">
+      </meta-data>
+    </provider>
+    <receiver name="com.google.firebase.iid.FirebaseInstanceIdReceiver" permission="com.google.android.c2dm.permission.SEND" exported="true">
+      <intent-filter>
+        <action name="com.google.android.c2dm.intent.RECEIVE">
+        </action>
+      </intent-filter>
+      <meta-data name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED" value="true">
+      </meta-data>
+    </receiver>
+    <service name="com.google.firebase.messaging.FirebaseMessagingService" exported="false" directBootAware="true">
+      <intent-filter priority="4294966796">
+        <action name="com.google.firebase.MESSAGING_EVENT">
+        </action>
+      </intent-filter>
+    </service>
+    <service name="com.google.firebase.components.ComponentDiscoveryService" exported="false" directBootAware="true">
+      <meta-data name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar" value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar" value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar" value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar" value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar" value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar" value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar" value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+    </service>
+    <activity theme="<type=0x01 data=0x01030010>" name="com.google.android.gms.common.api.GoogleApiActivity" exported="false">
+    </activity>
+    <provider name="com.google.firebase.provider.FirebaseInitProvider" exported="false" authorities="com.ionicframework.dielle389999.firebaseinitprovider" initOrder="100" directBootAware="true">
+    </provider>
+    <provider name="androidx.startup.InitializationProvider" exported="false" authorities="com.ionicframework.dielle389999.androidx-startup">
+      <meta-data name="androidx.emoji2.text.EmojiCompatInitializer" value="androidx.startup">
+      </meta-data>
+      <meta-data name="androidx.lifecycle.ProcessLifecycleInitializer" value="androidx.startup">
+      </meta-data>
+      <meta-data name="androidx.profileinstaller.ProfileInstallerInitializer" value="androidx.startup">
+      </meta-data>
+    </provider>
+    <meta-data name="com.google.android.gms.version" value="<type=0x01 data=0x7f090005>">
+    </meta-data>
+    <receiver name="androidx.profileinstaller.ProfileInstallReceiver" permission="android.permission.DUMP" enabled="true" exported="true" directBootAware="false">
+      <intent-filter>
+        <action name="androidx.profileinstaller.action.INSTALL_PROFILE">
+        </action>
+      </intent-filter>
+      <intent-filter>
+        <action name="androidx.profileinstaller.action.SKIP_FILE">
+        </action>
+      </intent-filter>
+      <intent-filter>
+        <action name="androidx.profileinstaller.action.SAVE_PROFILE">
+        </action>
+      </intent-filter>
+      <intent-filter>
+        <action name="androidx.profileinstaller.action.BENCHMARK_OPERATION">
+        </action>
+      </intent-filter>
+    </receiver>
+    <service name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" exported="false">
+      <meta-data name="backend:com.google.android.datatransport.cct.CctBackendFactory" value="cct">
+      </meta-data>
+    </service>
+    <service name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" permission="android.permission.BIND_JOB_SERVICE" exported="false">
+    </service>
+    <receiver name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" exported="false">
+    </receiver>
+    <meta-data name="com.android.vending.splits.required" value="true">
+    </meta-data>
+    <meta-data name="com.android.stamp.source" value="https://play.google.com/store">
+    </meta-data>
+    <meta-data name="com.android.stamp.type" value="STAMP_TYPE_DISTRIBUTION_APK">
+    </meta-data>
+    <meta-data name="com.android.vending.splits" resource="<type=0x01 data=0x7f110006>">
+    </meta-data>
+    <meta-data name="com.android.vending.derived.apk.id" value="3">
+    </meta-data>
+  </application>
+</manifest>

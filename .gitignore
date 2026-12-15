@@ -1,0 +1,35 @@
+# Environment / secrets
+.env
+*.key
+*.pem
+token*
+
+# Proprietary binaries and extracted app code
+apk/
+*.apk
+captures/
+*.har
+*.mitm
+*.pcap
+extracted/
+decompiled/
+
+# Upstream third-party repositories (inspected, never copied from or published)
+research/upstream/
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+*.pyc
+
+# OS noise
+.DS_Store
+
+# HA integration build artefacts synced from src/
+custom_components/dielle/pydielle/
+__pycache__/
+
+# real device filemaps (proprietary)
+filemaps/
+research/filemaps/

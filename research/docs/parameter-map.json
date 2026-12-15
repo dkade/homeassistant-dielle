@@ -1,0 +1,86 @@
+{
+  "_meta": {
+    "source": "Dielle APP 0.9.1 static analysis + upstream cross-check",
+    "date": "2026-12-15",
+    "confidence_legend": {
+      "C": "confirmed in Dielle app source and upstream implementations",
+      "U": "upstream implementations only, must be verified per Dielle model",
+      "A": "Dielle app logic only"
+    },
+    "warnings": [
+      "All mappings are model-dependent; the official app resolves codes from a per-model cloud filemap.",
+      "No live validation has been performed.",
+      "State-changing operations are documented but excluded from implementation."
+    ]
+  },
+  "protocol_families": {
+    "syevo": {"value_codec": "SERVIZI.estraivalore services.js:413", "commands": ["SEC", "CF6"]},
+    "2ways": {"value_codec": "SERVIZI2W.estraivalori services.js:2305", "commands": ["2WC", "CCS", "CCG"]}
+  },
+  "value_record_types_2ways": {
+    "0x01": {"name": "th_all", "fields": ["id", "parent", "abilitazione", "status", "valore", "min", "max", "read_only", "temperatura"]},
+    "0x02": {"name": "th_temp", "fields": ["id", "parent", "temperatura:s16"]},
+    "0x03": {"name": "th_state", "fields": ["id", "parent", "stato", "tipo_err", "cod_err"]},
+    "0x06": {"name": "pw_all", "fields": ["id", "valore", "min", "max", "read_only"]},
+    "0x08": {"name": "crono_enb", "fields": ["id", "stato", "modalita"]},
+    "0x0B": {"name": "stat_syst", "fields": ["id", "stato", "var_stato"]},
+    "0x0C": {"name": "state_info", "variants": {"0x00/0x01/0x80": "ascii string", "0x81": ["stato_crono", "liv_pot", "lingua", "num_ricetta", "ind_RS485", "termostato:u16", "pos_punto?"]}},
+    "0x0E": {"name": "par_value", "fields": ["id:u16", "valore:s16", "min:s16", "max:s16", "read_only", "pos_punto", "step_incr:u16", "IDPAR:u16"]},
+    "0x10": {"name": "main_values", "fields": ["temp_sec:s16", "stato", "errore", "temp_princ:s16", "pos_punto?"]},
+    "0x12": {"name": "testout", "fields": ["id:u16", "valore:s16", "min:s16", "max:s16", "read_only", "pos_punto", "step_incr:u16", "test_timer:u16"]},
+    "0x22": {"name": "th_all_2", "fields": ["id", "parent", "abilitazione", "status", "valore:s16", "min:s16", "max:s16", "temperatura:s16", "pos_punto"]}
+  },
+  "conversions": {
+    "signed_16": "v > 32767 -> v - 65536 (services.js:2292)",
+    "decimal_scaling": "pos_punto 1/2/3 -> factor 0.1/0.01/0.001 (controllers.js:23041)",
+    "auto_marker": "temperature -127 means 'Auto' mode (controllers.js:6242)"
+  },
+  "state_enum": {
+    "0": "off", "1": "check_up", "2": "ignition", "3": "stabilization",
+    "4": "retry_ignition", "5": "run", "6": "modulation", "7": "extinguishing",
+    "8": "safety", "9": "block", "10": "recover_ignition", "11": "standby",
+    "13": "run_m", "30": "ignition", "31": "ignition", "32": "ignition",
+    "33": "ignition", "34": "ignition",
+    "app_classification": {
+      "off": "stato in {0,7} and errore == 0",
+      "error": "errore != 0 and stato in {0,7,9}",
+      "on": "otherwise"
+    }
+  },
+  "error_enum": {
+    "0": "none", "1": "safety_thermostat_hv1", "2": "safety_pressure_switch_hv2",
+    "3": "exhaust_temp_lowering", "4": "water_over_temperature",
+    "5": "exhaust_over_temperature", "6": "pellet_thermostat_open",
+    "7": "encoder_no_signal", "8": "encoder_fan_regulation_failed",
+    "9": "low_boiler_pressure", "10": "high_boiler_pressure", "11": "clock_reset",
+    "12": "failed_ignition", "13": "ignition_error", "14": "ignition_error",
+    "15": "lack_of_voltage", "16": "ignition_error", "17": "ignition_error",
+    "18": "lack_of_voltage", "44": "door_error"
+  },
+  "parameters": [
+    {"id": "operating_state", "syevo": "I30001", "twoways": "main_values.stato", "confidence": "C"},
+    {"id": "error_status", "syevo": "I30002", "twoways": "main_values.errore", "confidence": "C"},
+    {"id": "room_temperature", "syevo": "filemap.comandi_term_princ.lett_temperatura", "twoways": "main_values.temp_princ / 12fff7", "unit": "degC", "confidence": "C"},
+    {"id": "exhaust_temperature", "syevo": "I30005", "twoways": "0312ffff", "unit": "degC", "confidence": "U"},
+    {"id": "boiler_water_temperature", "syevo": "I30017", "unit": "degC", "confidence": "U"},
+    {"id": "target_temperature", "syevo": "B20180", "twoways": "12005a", "unit": "degC", "confidence": "U", "write": true},
+    {"id": "water_pressure", "syevo": "I30020", "unit": "mbar", "confidence": "U", "hydro_only": true},
+    {"id": "combustion_fan_speed", "syevo": "I30008", "unit": "rpm", "confidence": "U"},
+    {"id": "heating_fan_speed", "syevo": "I30009", "confidence": "U"},
+    {"id": "combustion_power", "syevo": "I30011", "twoways": "0e016c", "confidence": "U"},
+    {"id": "puffer_temperature", "syevo": "I30026", "unit": "degC", "confidence": "U"},
+    {"id": "power_level_select", "syevo": "B20816", "confidence": "U", "write": true},
+    {"id": "water_pump_state", "syevo": "J30084", "confidence": "U"},
+    {"id": "room_thermostat_state", "syevo": "J40007", "confidence": "U"},
+    {"id": "model_code", "source": "filemap.codice_prod", "confidence": "A"},
+    {"id": "firmware_version", "source": "filemap.versione_prod + versione_filemap", "confidence": "A"},
+    {"id": "controller_family", "source": "filemap.comunicazione syevo|2ways; cod first char 1|2", "confidence": "C"},
+    {"id": "pellet_level", "source": null, "confidence": null, "note": "no evidence found"},
+    {"id": "operating_hours", "source": "per-model filemap comandi_log entry", "confidence": null, "note": "no fixed code"}
+  ],
+  "on_off_unblock_codes": {
+    "source": "filemap.comandi_on_off {accensione, spegnimento, sblocco}",
+    "upstream_examples": {"on": "J30253", "off": "J30254", "unblock": "J30255", "legacy_on": "0", "legacy_off": "1"},
+    "note": "exact codes are model-specific; app fetches them from the cloud filemap"
+  }
+}

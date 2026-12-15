@@ -1,0 +1,261 @@
+<http://www.w3.org/ns/widgets:widget android-versionCode="2016127124" id="com.ionicframework.dielle389999" version="0.9.1">
+  <http://www.w3.org/ns/widgets:feature name="File">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="org.apache.cordova.file.FileUtils">
+    </http://www.w3.org/ns/widgets:param>
+    <http://www.w3.org/ns/widgets:param name="onload" value="true">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:allow-navigation href="cdvfile:*">
+  </http://www.w3.org/ns/widgets:allow-navigation>
+  <http://www.w3.org/ns/widgets:feature name="networkinterface">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="com.albahra.plugin.networkinterface.networkinterface">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="Keyboard">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="io.ionic.keyboard.IonicKeyboard">
+    </http://www.w3.org/ns/widgets:param>
+    <http://www.w3.org/ns/widgets:param name="onload" value="true">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="StatusBar">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="org.apache.cordova.statusbar.StatusBar">
+    </http://www.w3.org/ns/widgets:param>
+    <http://www.w3.org/ns/widgets:param name="onload" value="true">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="HotSpotPlugin">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="de.martinreinhardt.cordova.plugins.hotspot.HotSpotPlugin">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="WifiWizard">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="com.pylonproducts.wifiwizard.WifiWizard">
+    </http://www.w3.org/ns/widgets:param>
+    <http://www.w3.org/ns/widgets:param name="onload" value="true">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="Device">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="org.apache.cordova.device.Device">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="NetworkStatus">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="org.apache.cordova.networkinformation.NetworkManager">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="SocialSharing">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="nl.xservices.plugins.SocialSharing">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="FileTransfer">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="org.apache.cordova.filetransfer.FileTransfer">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="Open">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="com.disusered.Open">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="LaunchMyApp">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="nl.xservices.plugins.LaunchMyApp">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="Permissions">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="com.android.plugins.Permissions">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="Geolocation">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="org.apache.cordova.geolocation.Geolocation">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="FirebaseMessaging">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="by.chemerisuk.cordova.firebase.FirebaseMessagingPlugin">
+    </http://www.w3.org/ns/widgets:param>
+    <http://www.w3.org/ns/widgets:param name="onload" value="true">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="CordovaHttpPlugin">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="com.silkimen.cordovahttp.CordovaHttpPlugin">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="AppVersion">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="uk.co.whiteoctober.cordova.AppVersion">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="InAppBrowser">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="org.apache.cordova.inappbrowser.InAppBrowser">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="OAuth">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="com.ayogo.cordova.oauth.OAuthPlugin">
+    </http://www.w3.org/ns/widgets:param>
+    <http://www.w3.org/ns/widgets:param name="onload" value="true">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="ChromeSocketsUdp">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="org.chromium.ChromeSocketsUdp">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="ChromeSocketsTcp">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="org.chromium.ChromeSocketsTcp">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="BLE">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="com.megster.cordova.ble.central.BLECentralPlugin">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:access origin="https://ssl.gstatic.com/accessibility/javascript/android/*">
+  </http://www.w3.org/ns/widgets:access>
+  <http://www.w3.org/ns/widgets:feature name="MobileAccessibility">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="com.phonegap.plugin.mobileaccessibility.MobileAccessibility">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:feature name="CDVIonicKeyboard">
+    <http://www.w3.org/ns/widgets:param name="android-package" onload="true" value="io.ionic.keyboard.CDVIonicKeyboard">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:allow-navigation href="http://localhost/*">
+  </http://www.w3.org/ns/widgets:allow-navigation>
+  <http://www.w3.org/ns/widgets:allow-navigation href="https://localhost/*">
+  </http://www.w3.org/ns/widgets:allow-navigation>
+  <http://www.w3.org/ns/widgets:allow-navigation href="ionic://*">
+  </http://www.w3.org/ns/widgets:allow-navigation>
+  <http://www.w3.org/ns/widgets:feature name="IonicWebView">
+    <http://www.w3.org/ns/widgets:param name="android-package" value="com.ionicframework.cordova.webview.IonicWebView">
+    </http://www.w3.org/ns/widgets:param>
+  </http://www.w3.org/ns/widgets:feature>
+  <http://www.w3.org/ns/widgets:name>
+    name
+  </http://www.w3.org/ns/widgets:name>
+  <http://www.w3.org/ns/widgets:description>
+    name
+  </http://www.w3.org/ns/widgets:description>
+  <http://www.w3.org/ns/widgets:author email="info@dielleitalia.it" href="http://dielleitalia.it/">
+    name
+  </http://www.w3.org/ns/widgets:author>
+  <http://www.w3.org/ns/widgets:content src="index.html">
+  </http://www.w3.org/ns/widgets:content>
+  <http://www.w3.org/ns/widgets:access origin="*">
+  </http://www.w3.org/ns/widgets:access>
+  <http://www.w3.org/ns/widgets:allow-navigation href="http://docs.tiemmeelettronica.com/*">
+  </http://www.w3.org/ns/widgets:allow-navigation>
+  <http://www.w3.org/ns/widgets:allow-navigation href="*">
+  </http://www.w3.org/ns/widgets:allow-navigation>
+  <http://www.w3.org/ns/widgets:allow-intent href="http://*/*">
+  </http://www.w3.org/ns/widgets:allow-intent>
+  <http://www.w3.org/ns/widgets:allow-intent href="https://*/*">
+  </http://www.w3.org/ns/widgets:allow-intent>
+  <http://www.w3.org/ns/widgets:allow-intent href="tel:*">
+  </http://www.w3.org/ns/widgets:allow-intent>
+  <http://www.w3.org/ns/widgets:allow-intent href="sms:*">
+  </http://www.w3.org/ns/widgets:allow-intent>
+  <http://www.w3.org/ns/widgets:allow-intent href="mailto:*">
+  </http://www.w3.org/ns/widgets:allow-intent>
+  <http://www.w3.org/ns/widgets:allow-intent href="geo:*">
+  </http://www.w3.org/ns/widgets:allow-intent>
+  <http://www.w3.org/ns/widgets:resource-file src="google-services.json" target="app/google-services.json">
+  </http://www.w3.org/ns/widgets:resource-file>
+  <http://www.w3.org/ns/widgets:hook src="plugins/cordova-plugin-ble-central/stripDuplicatePermissions.js" type="after_prepare">
+  </http://www.w3.org/ns/widgets:hook>
+  <http://www.w3.org/ns/widgets:edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
+    <http://www.w3.org/ns/widgets:application>
+    </http://www.w3.org/ns/widgets:application>
+  </http://www.w3.org/ns/widgets:edit-config>
+  <http://www.w3.org/ns/widgets:resource-file src="resources/android/xml/network_security_config.xml" target="app/src/main/res/xml/network_security_config.xml">
+  </http://www.w3.org/ns/widgets:resource-file>
+  <http://www.w3.org/ns/widgets:allow-intent href="market:*">
+  </http://www.w3.org/ns/widgets:allow-intent>
+  <http://www.w3.org/ns/widgets:icon density="ldpi" src="resources/android/icon/drawable-ldpi-icon.png">
+  </http://www.w3.org/ns/widgets:icon>
+  <http://www.w3.org/ns/widgets:icon density="mdpi" src="resources/android/icon/drawable-mdpi-icon.png">
+  </http://www.w3.org/ns/widgets:icon>
+  <http://www.w3.org/ns/widgets:icon density="hdpi" src="resources/android/icon/drawable-hdpi-icon.png">
+  </http://www.w3.org/ns/widgets:icon>
+  <http://www.w3.org/ns/widgets:icon density="xhdpi" src="resources/android/icon/drawable-xhdpi-icon.png">
+  </http://www.w3.org/ns/widgets:icon>
+  <http://www.w3.org/ns/widgets:icon density="xxhdpi" src="resources/android/icon/drawable-xxhdpi-icon.png">
+  </http://www.w3.org/ns/widgets:icon>
+  <http://www.w3.org/ns/widgets:icon density="xxxhdpi" src="resources/android/icon/drawable-xxxhdpi-icon.png">
+  </http://www.w3.org/ns/widgets:icon>
+  <http://www.w3.org/ns/widgets:resource-file src="resources/android/notification_icon/drawable-mdpi/notification_icon.png" target="app/src/main/res/drawable-mdpi/notification_icon.png">
+  </http://www.w3.org/ns/widgets:resource-file>
+  <http://www.w3.org/ns/widgets:resource-file src="resources/android/notification_icon/drawable-hdpi/notification_icon.png" target="app/src/main/res/drawable-hdpi/notification_icon.png">
+  </http://www.w3.org/ns/widgets:resource-file>
+  <http://www.w3.org/ns/widgets:resource-file src="resources/android/notification_icon/drawable-xhdpi/notification_icon.png" target="app/src/main/res/drawable-xhdpi/notification_icon.png">
+  </http://www.w3.org/ns/widgets:resource-file>
+  <http://www.w3.org/ns/widgets:resource-file src="resources/android/notification_icon/drawable-xxhdpi/notification_icon.png" target="app/src/main/res/drawable-xxhdpi/notification_icon.png">
+  </http://www.w3.org/ns/widgets:resource-file>
+  <http://www.w3.org/ns/widgets:resource-file src="resources/android/notification_icon/drawable-xxxhdpi/notification_icon.png" target="app/src/main/res/drawable-xxxhdpi/notification_icon.png">
+  </http://www.w3.org/ns/widgets:resource-file>
+  <http://www.w3.org/ns/widgets:uses-permission name="android.permission.ACCESS_COARSE_LOCATION">
+  </http://www.w3.org/ns/widgets:uses-permission>
+  <http://www.w3.org/ns/widgets:uses-permission name="android.permission.ACCESS_FINE_LOCATION">
+  </http://www.w3.org/ns/widgets:uses-permission>
+  <http://www.w3.org/ns/widgets:preference name="loglevel" value="DEBUG">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="accessBackgroundLocation" value="false">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="AndroidXEnabled" value="true">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="GradlePluginGoogleServicesEnabled" value="true">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="GradlePluginGoogleServicesVersion" value="4.4.0">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="webView" value="com.ionicframework.cordova.webview.IonicWebViewEngine">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="OAuthScheme" value="com.ionicframework.dielle389999">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="OAuthHostname" value="oauth_callback">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="ScrollEnabled" value="false">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="Hostname" value="app">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="android-minSdkVersion" value="21">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="BackupWebStorage" value="none">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="SplashMaintainAspectRatio" value="true">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="FadeSplashScreenDuration" value="300">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="webviewbounce" value="false">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="UIWebViewBounce" value="false">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="DisallowOverscroll" value="true">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="deployment-target" value="15.0.0">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="android-targetSdkVersion" value="36">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="iosPersistentFileLocation" value="Library">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="orientation" value="portrait">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="CrosswalkAnimatable" value="true">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="iosExtraFilesystems" value="library,library-nosync,documents,documents-nosync,cache,bundle,root">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="AndroidExtraFilesystems" value="files,files-external,documents,sdcard,cache,cache-external,assets,root">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="KeyboardResize" value="true">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="SplashShowOnlyFirstTime" value="false">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="SplashScreen" value="screen">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="SplashScreenDelay" value="3000">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="WKWebViewOnly" value="true">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="CordovaWebViewEngine" value="CDVWKWebViewEngine">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="AllowBackForwardNavigationGestures" value="true">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="Allow3DTouchLinkPreview" value="false">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="Scheme" value="https">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="AndroidWindowSplashScreenAnimatedIcon" value="resources/splash.png">
+  </http://www.w3.org/ns/widgets:preference>
+  <http://www.w3.org/ns/widgets:preference name="AndroidWindowSplashScreenIconBackgroundColor" value="<type=0x1d data=0xffffffff>">
+  </http://www.w3.org/ns/widgets:preference>
+</http://www.w3.org/ns/widgets:widget>

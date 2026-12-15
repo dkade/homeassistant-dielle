@@ -1,0 +1,4 @@
+667555278615d7fe045067743d07576dfbf0a37193378e384a655821af4a633d  research/apk/base.apk
+a2ba77b83c8f4d16f78b2d8841f9935355f522c1f3af4bdd15988e0c8288ef93  research/apk/split_config.en.apk
+0d2b1325681f945b148b32eeb168424c6b793b3e64564f836dc582cde016bfcc  research/apk/split_config.pt.apk
+1bdc20ec82d9544ee5d8a56dd16869c819ec4648820af0ae92367b62f6ef4fa0  research/apk/split_config.xxhdpi.apk

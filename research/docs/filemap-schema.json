@@ -1,0 +1,195 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Dielle/4Heat filemap — preliminary schema",
+  "_provenance": {
+    "source": "static analysis of Dielle APP 0.9.1 (assets/www/js)",
+    "date": "2026-12-15",
+    "confidence_field": "each property carries x-confidence: 'static' (access confirmed in app source) or 'inferred' (semantics inferred)",
+    "caveats": [
+      "Only fields accessed by the app are listed; real filemaps may contain more.",
+      "All nested fields are optional: older filemap generations lack several of them (app code guards with angular.isDefined).",
+      "No single schema is guaranteed to apply to every hardware generation."
+    ]
+  },
+  "type": "object",
+  "required": ["comandi_log", "comunicazione"],
+  "properties": {
+    "comunicazione": {"type": "string", "enum": ["syevo", "2ways"], "x-confidence": "static", "x-evidence": "services.js:480,1775", "description": "protocol family selector"},
+    "name": {"type": ["string", "null"], "x-confidence": "static", "x-evidence": "controllers.js:18921", "description": "factory device name"},
+    "codice_prod": {"type": "string", "x-confidence": "static", "x-evidence": "controllers.js:843"},
+    "versione_prod": {"type": "string", "x-confidence": "static", "x-evidence": "controllers.js:843"},
+    "versione_filemap": {"type": "string", "x-confidence": "static", "x-evidence": "controllers.js:943"},
+    "revisione_prod": {"type": "string", "x-confidence": "static", "x-evidence": "controllers.js:863"},
+    "tool": {"type": "string", "default": "a+a", "x-confidence": "static", "x-evidence": "controllers.js:14641"},
+    "minhet": {"type": "number", "x-confidence": "static", "x-evidence": "controllers.js:8641"},
+    "maxhet": {"type": "number", "x-confidence": "static", "x-evidence": "controllers.js:8641"},
+    "indiceprinc": {"type": "number", "x-confidence": "static", "x-evidence": "controllers.js:15217"},
+    "funzionamento_sistema": {"type": "string", "x-confidence": "static", "x-evidence": "services.js:1993", "description": "read code of system operating mode"},
+    "indirizzo_email": {"type": "string", "x-confidence": "static", "x-evidence": "controllers.js:23159"},
+    "num_telefono": {"type": "string", "x-confidence": "static", "x-evidence": "controllers.js:23137"},
+    "sito_web": {"type": "string", "x-confidence": "static", "x-evidence": "controllers.js:23137"},
+    "id": {"type": "string", "x-confidence": "static", "x-evidence": "controllers.js:864", "description": "injected by the app at runtime, not part of the downloaded file"},
+    "comandi_on_off": {
+      "type": "object",
+      "x-confidence": "static",
+      "properties": {
+        "accensione": {"type": "string", "description": "ON action code; '' = unsupported"},
+        "spegnimento": {"type": "string"},
+        "sblocco": {"type": "string", "description": "alarm unblock code — SAFETY-SENSITIVE"}
+      },
+      "x-evidence": "controllers.js:58-65,93"
+    },
+    "comandi_term_princ": {
+      "type": "object",
+      "x-confidence": "static",
+      "properties": {
+        "comando": {"type": "string"},
+        "lett_temperatura": {"type": "string"},
+        "lett_termostato": {"type": "string"},
+        "scritt_termostato": {"type": "string", "description": "write — user control"},
+        "lett_val_min": {"type": "string"},
+        "lett_val_max": {"type": "string"}
+      },
+      "x-evidence": "services.js:2006; controllers.js:15255"
+    },
+    "comandi_log": {
+      "type": "array",
+      "x-confidence": "static",
+      "x-evidence": "services.js:1040,2157; controllers.js:967",
+      "description": "ordered parameter descriptors; order defines positional batch indices among flag_server entries",
+      "items": {
+        "type": "object",
+        "properties": {
+          "comando": {"type": "string", "description": "read code"},
+          "cod_comando": {"type": "string", "description": "stable label, e.g. '76_Temperatura fumi', '519_MAINVALUES'"},
+          "flag_server": {"type": "boolean", "description": "included in server batch read"},
+          "flag_widget": {"type": "boolean"},
+          "visible_widget": {"type": "boolean", "x-confidence": "static", "description": "absent in older filemaps"},
+          "flag_app": {"type": "boolean"},
+          "flag_grafico": {"type": "boolean"},
+          "flag_info": {"type": "boolean"},
+          "visible_info": {"type": "boolean"},
+          "unita": {"type": "string"},
+          "potenza_cod": {"type": "string"},
+          "min": {"type": ["number", "string"]},
+          "max": {"type": ["number", "string"]},
+          "descrizione_en": {"type": "string"},
+          "descrizione_it": {"type": "string"},
+          "descrizione_xx": {"type": "string", "description": "14 languages: cs,da,de,en,es,fr,hu,it,nl,pl,pt,sk,sr,tr"}
+        }
+      }
+    },
+    "gest_termostati": {
+      "type": "array",
+      "x-confidence": "static",
+      "x-evidence": "services.js:843-877,1821-1878",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cod": {"type": "string"},
+          "lett_term": {"type": "string", "description": "read code"},
+          "scritt_term": {"type": "string", "description": "write code (syevo usage) — user control"},
+          "lett_val_min": {"type": "string"},
+          "lett_val_max": {"type": "string"},
+          "principale": {"type": "boolean"},
+          "twenty4heating_flag": {"type": "boolean", "x-confidence": "static", "description": "guarded by angular.isDefined"}
+        }
+      }
+    },
+    "gest_potenze": {
+      "type": "array",
+      "x-confidence": "static",
+      "x-evidence": "services.js:529-646,1893-1930",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cod": {"type": "string"},
+          "lett_pot": {"type": "string"},
+          "lett_val_min": {"type": "string"},
+          "lett_val_max": {"type": "string"},
+          "lett_val_pot_in_uso": {"type": "string"},
+          "comando_auto": {"type": "string"},
+          "auto": {},
+          "pot_ind": {},
+          "power_line": {},
+          "icona": {"type": "string"},
+          "remote": {},
+          "scritt_pot": {"type": "string", "description": "write — user control"},
+          "twenty4heating_flag": {}
+        }
+      }
+    },
+    "avanzate": {
+      "type": "array",
+      "x-confidence": "static",
+      "x-evidence": "services.js:1953-1990",
+      "description": "advanced/service parameters — WRITES SAFETY-SENSITIVE, read-only by default in any integration",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cod": {"type": "string"},
+          "lettura": {"type": "string"},
+          "scrittura": {"type": "string"},
+          "remoto": {},
+          "lett_val_min": {"type": "string"},
+          "lett_val_max": {"type": "string"},
+          "avanzate_cod": {"type": "string"}
+        }
+      }
+    },
+    "comandi_menu": {
+      "type": "array",
+      "x-confidence": "static",
+      "x-evidence": "services.js:2126; upstream 4heatlite docs/SENSORS.md (visible gates remote zones 03120058/03120059)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "comando": {"type": "string"},
+          "livello": {},
+          "livello_inf": {},
+          "cenums": {},
+          "visible": {},
+          "remoto": {}
+        }
+      }
+    },
+    "lingue_stati": {
+      "type": "array",
+      "x-confidence": "static",
+      "x-evidence": "services.js:486-498",
+      "description": "operating-state enum with labels",
+      "items": {"type": "object", "properties": {"val": {"type": "number"}, "descrizione_it": {"type": "string"}, "descrizione_en": {"type": "string"}}}
+    },
+    "lingue_potenze": {
+      "type": "array",
+      "x-confidence": "static",
+      "items": {"type": "object", "properties": {"potenza_cod": {"type": "string"}, "val": {}}}
+    },
+    "lingue_avanzate": {
+      "type": "array",
+      "x-confidence": "static",
+      "items": {"type": "object", "properties": {"avanzate_cod": {"type": "string"}}}
+    },
+    "codici_errori": {
+      "type": "array",
+      "x-confidence": "static",
+      "x-evidence": "services.js:705",
+      "description": "error-code enum with per-language labels",
+      "items": {"type": "object", "properties": {"cod": {"type": "number"}}}
+    },
+    "abilitazioni_menu": {
+      "type": "array",
+      "x-confidence": "static",
+      "x-evidence": "controllers.js:7641",
+      "items": {"type": "object", "properties": {"men": {}, "value": {}, "valuerem": {}}}
+    },
+    "abilitazioni_info": {
+      "type": "array",
+      "x-confidence": "static",
+      "x-evidence": "controllers.js:23174",
+      "items": {"type": "object", "properties": {"value": {}}}
+    },
+    "parental_control": {"type": "object", "x-confidence": "static", "x-evidence": "controllers.js:13704"}
+  },
+  "_unknown_fields": "fields present in real filemaps but never accessed by the app are unknown; do not assume absence implies irrelevance"
+}
