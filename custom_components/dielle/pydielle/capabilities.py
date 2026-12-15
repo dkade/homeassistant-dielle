@@ -10,11 +10,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from .constants import (
-    COMANDO_LOG_ERROR_INDEX,
-    COMANDO_LOG_STATE_INDEX,
-    COMANDO_MAINVALUES_LABEL,
-)
 from .exceptions import WriteNotSupportedError
 from .filemap import Filemap
 
@@ -83,16 +78,19 @@ def capabilities_from_filemap(fm: Filemap) -> list[ParameterCapability]:
             continue
         seen_codes.add(entry.comando)
         label = entry.cod_comando or entry.comando
-        if entry.comando == fm.comandi_log[COMANDO_LOG_STATE_INDEX].comando:
-            kind = "state"
-        elif entry.comando == fm.comandi_log[COMANDO_LOG_ERROR_INDEX].comando:
-            kind = "error"
-        elif entry.cod_comando == COMANDO_MAINVALUES_LABEL:
+        low = label.lower()
+        # structural registers are handled by the core entities, not the
+        # generic sensor list (their meaning comes from the record type)
+        if "mainvalues" in low:
             kind = "main_values"
+        elif "info81" in low:
+            kind = "module_info"
+        elif "termostato" in low:
+            kind = "temperature"  # thermostat setpoint register
         else:
             kind_v: str | None = _classify(label)
             if kind_v is None:
-                if any(x in label.lower() for x in EXCLUDED_KEYWORDS):
+                if any(x in low for x in EXCLUDED_KEYWORDS):
                     continue  # safety/service registers: never exposed
                 kind_v = "parameter"  # vendor filemap register, no keyword match
             kind = kind_v

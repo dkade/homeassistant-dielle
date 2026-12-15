@@ -104,10 +104,11 @@ async def poll_local(config: dict[str, Any]) -> dict[str, Any]:
         if client.filemap is not None:
             try:
                 caps = await client.read_capabilities()
-                extras = {
-                    label: [v.value if v.value is not None else v.raw for v in values]
-                    for label, values in caps.items()
-                }
+                for label, values in caps.items():
+                    if not values:
+                        continue
+                    rec = values[0]
+                    extras[label] = {"type": rec.record_type, "fields": rec.extra or {"valore": rec.value}}
             except DielleError:
                 pass
         base = {

@@ -1,7 +1,9 @@
 {
   "domain": "dielle",
   "name": "Dielle",
-  "codeowners": ["@dielle-research"],
+  "codeowners": [
+    "@dielle-research"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://codeberg.org/dkade/homeassistant-dielle",
@@ -9,5 +11,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://codeberg.org/dkade/homeassistant-dielle/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.5"
 }

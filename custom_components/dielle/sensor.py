@@ -1,4 +1,12 @@
-"""Sensor entities: only allowlisted monitoring parameters."""
+"""Sensor entities.
+
+Core sensors: room temperature, state/condition, alarm, plus (optional) the
+secondary temperature.
+Model sensors: every non-excluded flag_server register of the model filemap
+(the bundled Zefiro 70 profile by default), each with the vendor label and
+unit. One cloud poll returns all of them (positional batch); local mode
+reads them individually.
+"""
 
 from __future__ import annotations
 
@@ -22,11 +30,15 @@ class SensorSpec:
     device_class: str | None
     unit: str | None
     state_class: str | None
+    enabled_default: bool = True
 
 
 MAIN_SENSORS = [
     SensorSpec("temp_princ", "Room temperature", "temperature", UnitOfTemperature.CELSIUS, "measurement"),
-    SensorSpec("temp_sec", "Secondary temperature", "temperature", UnitOfTemperature.CELSIUS, "measurement"),
+    SensorSpec(
+        "temp_sec", "Secondary temperature", "temperature", UnitOfTemperature.CELSIUS,
+        "measurement", enabled_default=False,
+    ),
 ]
 
 CONDITION_SENSOR = SensorSpec("condition", "Operating condition", None, None, None)
@@ -35,7 +47,7 @@ ERROR_SENSOR = SensorSpec("error", "Alarm", None, None, None)
 
 
 def _device_info(entry) -> DeviceInfo:
-    device_id = entry.data.get(CONF_DEVICE_ID) or entry.data["host"]
+    device_id = entry.data.get(CONF_DEVICE_ID) or entry.data.get("host", "dielle")
     return DeviceInfo(
         identifiers={(DOMAIN, device_id)},
         name=f"Dielle {device_id}",
@@ -51,12 +63,13 @@ class DielleSensor(CoordinatorEntity, SensorEntity):
         super().__init__(coordinator)
         self._spec = spec
         self._attr_unique_id = f"{entry.entry_id}_{spec.key}"
-        self._attr_translation_key = spec.key
+        self._attr_name = spec.name
         if spec.device_class == "temperature":
             self._attr_device_class = SensorDeviceClass.TEMPERATURE
             self._attr_native_unit_of_measurement = spec.unit
         if spec.state_class:
             self._attr_state_class = SensorStateClass.MEASUREMENT
+        self._attr_entity_registry_enabled_default = spec.enabled_default
         self._attr_device_info = _device_info(entry)
 
     @property
@@ -66,34 +79,40 @@ class DielleSensor(CoordinatorEntity, SensorEntity):
 
 
 class DielleConditionSensor(DielleSensor):
-    """Human-readable operating condition derived by the app's own rule."""
-
     @property
     def native_value(self):
-        data = self.coordinator.data or {}
-        return data.get("condition")
+        return (self.coordinator.data or {}).get("condition")
 
 
 class DielleStateSensor(DielleSensor):
-    """Raw controller state machine name."""
-
     @property
     def native_value(self):
-        data = self.coordinator.data or {}
-        return data.get("state_name")
+        return (self.coordinator.data or {}).get("state_name")
 
 
 class DielleErrorSensor(DielleSensor):
-    """Alarm/error description."""
-
     @property
     def native_value(self):
-        data = self.coordinator.data or {}
-        return data.get("error_name")
+        return (self.coordinator.data or {}).get("error_name")
+
+
+def _pretty_label(label: str) -> str:
+    """'76_Temperatura Fumi' -> 'Temperatura Fumi'."""
+    if "_" in label and label.split("_", 1)[0].isdigit():
+        return label.split("_", 1)[1]
+    return label
+
+
+def _extract_value(fields: dict):
+    """Pull the value out of a decoded record (whatever its type)."""
+    for key in ("valore", "temperatura", "stato", "var_stato", "liv_pot"):
+        if key in fields and fields[key] is not None:
+            return fields[key]
+    return None
 
 
 class DielleFilemapSensor(CoordinatorEntity, SensorEntity):
-    """One filemap-driven monitoring parameter (allowlisted only)."""
+    """One filemap register as a sensor (vendor label + unit)."""
 
     _attr_has_entity_name = True
 
@@ -101,15 +120,23 @@ class DielleFilemapSensor(CoordinatorEntity, SensorEntity):
         super().__init__(coordinator)
         self._cap = cap
         self._attr_unique_id = f"{entry.entry_id}_fm_{cap.code}"
-        # explicit English name (strip the vendor's numeric prefix)
-        self._attr_name = cap.label.split("_", 1)[1] if "_" in cap.label and cap.label.split("_", 1)[0].isdigit() else cap.label
-        if cap.unit in ("C", "°C"):
+        self._attr_name = _pretty_label(cap.label)
+        unit = cap.unit
+        if unit in ("°C", "C"):
             self._attr_device_class = SensorDeviceClass.TEMPERATURE
             self._attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
             self._attr_state_class = SensorStateClass.MEASUREMENT
+        elif unit == "%":
+            self._attr_native_unit_of_measurement = "%"
+        elif unit and unit not in ("Nr", "N°", "Nr."):
+            self._attr_native_unit_of_measurement = unit
+        if cap.kind in ("counter",):
+            self._attr_state_class = SensorStateClass.TOTAL_INCREASING
+        elif cap.kind in ("parameter", "power", "fan", "flow") and unit in ("%", None):
+            self._attr_state_class = SensorStateClass.MEASUREMENT
         self._attr_device_info = _device_info(entry)
-        # secondary/diagnostic params start disabled
-        self._attr_entity_registry_enabled_default = cap.kind in ("temperature", "state", "error")
+        # every vendor-defined monitoring register is visible by default
+        self._attr_entity_registry_enabled_default = True
 
     @property
     def native_value(self):
@@ -118,11 +145,7 @@ class DielleFilemapSensor(CoordinatorEntity, SensorEntity):
         if not rec:
             return None
         fields = rec.get("fields", {}) if isinstance(rec, dict) else {}
-        # extract the value from whichever record shape the register answers with
-        for key in ("valore", "temperatura", "stato", "var_stato"):
-            if key in fields:
-                return fields[key]
-        return None
+        return _extract_value(fields)
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
@@ -134,19 +157,18 @@ async def async_setup_entry(hass, entry, async_add_entities):
         DielleStateSensor(coordinator, entry, STATE_SENSOR),
         DielleErrorSensor(coordinator, entry, ERROR_SENSOR),
     ]
-    # filemap-driven entities (allowlisted read-only parameters only)
-    filemap_json = entry.data.get("filemap_json")
-    if filemap_json:
-        try:
-            from .pydielle.capabilities import capabilities_from_filemap
-            from .pydielle.filemap import load_json
+    # model sensors: user-provided filemap, else the bundled Zefiro 70 profile
+    try:
+        from .device_status import get_filemap_text
+        from .pydielle.capabilities import capabilities_from_filemap
+        from .pydielle.filemap import load_json
 
-            fm = load_json(filemap_json, source="ha")
-            entities.extend(
-                DielleFilemapSensor(coordinator, entry, cap)
-                for cap in capabilities_from_filemap(fm)
-                if cap.kind not in ("state", "error", "main_values")
-            )
-        except Exception:  # noqa: BLE001 - a malformed user filemap must not break setup
-            logger.warning("filemap entities skipped: invalid filemap")
+        fm = load_json(get_filemap_text(entry.data), source="ha")
+        entities.extend(
+            DielleFilemapSensor(coordinator, entry, cap)
+            for cap in capabilities_from_filemap(fm)
+            if cap.kind not in ("state", "error", "main_values")
+        )
+    except Exception as err:  # noqa: BLE001 - a malformed filemap must not break setup
+        logger.warning("filemap entities skipped: %s", err)
     async_add_entities(entities)
