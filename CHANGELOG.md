@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-15 — Cloud-primary mode + power switch; both remotes live
+- pydielle.cloud: vendor API client (password grant, command, realTime) —
+  validated live against the running stove.
+- HA config flow: connection_mode = cloud | local | auto (auto: LAN first,
+  cloud fallback); cloud needs device id + Dielle account.
+- switch.power entity: on/off via the manufacturer-validated frames
+  (05040000/05050000) over the selected path; no other writes exposed.
+- Published to Codeberg (canonical) + GitHub (HACS mirror):
+  codeberg.org/dkade/homeassistant-dielle.
+- 83 tests passing; ruff/mypy clean.
+
 ## 2026-12-15 — Real filemap + cloud control validated (Zefiro 70)
 - D-Connect ran in the rooted docker-android emulator with the mitmproxy CA
   installed as a SYSTEM certificate; the app's private storage became

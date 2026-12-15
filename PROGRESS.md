@@ -10,7 +10,7 @@ Complete / Complete with limitations / Blocked.
 | C — Protocol specification | Complete with limitations | research/docs/protocol.md §0 classification | classification table added |
 | D — Python library (pydielle) | Complete with limitations | src/pydielle/ | stdlib-only asyncio; both adapters; awaits live validation |
 | E — Simulator & tests | Complete | tests/, tools/simulator | 75 tests pass, ~94% lib coverage, ruff+mypy clean |
-| F — HA integration | Complete with limitations | custom_components/dielle/ | read-only entities; HA 2026.10.4 test env; no physical-device run |
+| F — HA integration | Complete with limitations | custom_components/dielle/ | selectable cloud/local/auto modes; validated power switch; sensors; HA 2026.10.4 test env |
 | G — Live validation | Complete with limitations | tools/validate_readonly.py + cloud API | ON command validated via cloud; LAN port 80 still closed (power cycle pending); full burn-cycle validation pending |
 | H — Reliability & security review | Complete with limitations | see below | write-path grep clean; asserts removed; 0.0.0.0 bind justified |
 | I — Packaging & docs | Complete with limitations | pyproject.toml, hacs.json, README.md, LICENSE, CI | not published anywhere |
