@@ -10,14 +10,19 @@
           "device_id": "Device id (optional, used as the stable identifier)",
           "protocol_family": "Protocol family",
           "filemap_json": "Model filemap (JSON, optional)",
-          "validate_now": "Test the connection now (one read-only poll)"
-        }
+          "validate_now": "Test the connection now (one read-only poll)",
+          "connection_mode": "Connection mode (auto: LAN first, cloud fallback)",
+          "email": "Dielle account email",
+          "password": "Dielle account password"
+        },
+        "data_fields_note": "Cloud mode works even when the module LAN server is closed."
       },
       "init": {
         "title": "Dielle options",
         "data": {
           "host": "Controller IP address",
-          "update_interval": "Update interval (seconds)"
+          "update_interval": "Update interval (seconds)",
+          "connection_mode": "Connection mode"
         }
       }
     },
@@ -27,7 +32,9 @@
       "unsupported_family": "This controller uses a protocol family this integration cannot speak yet.",
       "timeout": "The controller did not answer in time.",
       "malformed_response": "The controller answered with an unexpected message.",
-      "unknown": "An unexpected error occurred."
+      "unknown": "An unexpected error occurred.",
+      "host_required": "Local/auto mode requires the controller IP address.",
+      "cloud_required": "Cloud/auto mode requires the device id and Dielle account credentials."
     },
     "abort": {
       "already_configured": "This device is already configured."
@@ -40,7 +47,8 @@
       "condition": "Operating condition",
       "state": "Controller state",
       "error": "Alarm",
-      "alarm": "Alarm active"
+      "alarm": "Alarm active",
+      "power": "Power"
     },
     "binary_sensor": {
       "alarm": "Alarm active"

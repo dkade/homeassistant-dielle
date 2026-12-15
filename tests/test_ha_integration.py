@@ -26,12 +26,12 @@ async def test_config_flow_validate_against_simulator(hass, simulator_factory, s
     sim = await simulator_factory()
     flow = DielleConfigFlow()
     flow.hass = hass
-    error = await flow._validate(
-        host="127.0.0.1",
-        port=sim.port,
-        filemap_json=json.dumps(synthetic_filemap),
-        family="2ways",
-    )
+    error = await flow._validate({
+        "host": "127.0.0.1",
+        "port": sim.port,
+        "filemap_json": json.dumps(synthetic_filemap),
+        "connection_mode": "local",
+    })
     assert error is None
 
 
@@ -40,12 +40,12 @@ async def test_config_flow_validate_unreachable(hass, synthetic_filemap, socket_
 
     flow = DielleConfigFlow()
     flow.hass = hass
-    error = await flow._validate(
-        host="127.0.0.1",
-        port=1,  # nothing listens
-        filemap_json=json.dumps(synthetic_filemap),
-        family="2ways",
-    )
+    error = await flow._validate({
+        "host": "127.0.0.1",
+        "port": 1,  # nothing listens
+        "filemap_json": json.dumps(synthetic_filemap),
+        "connection_mode": "local",
+    })
     assert error == "unreachable"
 
 
