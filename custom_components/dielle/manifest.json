@@ -4,10 +4,10 @@
   "codeowners": ["@dielle-research"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/YOUR_ACCOUNT/dielle-research",
+  "documentation": "https://codeberg.org/dkade/homeassistant-dielle",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/YOUR_ACCOUNT/dielle-research/issues",
+  "issue_tracker": "https://codeberg.org/dkade/homeassistant-dielle/issues",
   "requirements": [],
   "version": "0.1.0"
 }
