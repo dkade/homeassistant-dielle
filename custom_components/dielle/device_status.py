@@ -13,18 +13,17 @@ from __future__ import annotations
 import asyncio
 from typing import Any
 
+from .const import CONF_DEVICE_ID
 from .pydielle.cloud import DielleCloudClient
 from .pydielle.device import DielleClient
+from .pydielle.exceptions import ConnectionError_ as LibConnectionError
 from .pydielle.exceptions import (
-    ConnectionError_ as LibConnectionError,
     DielleError,
     FilemapValidationError,
     MalformedResponseError,
     ResponseTimeoutError,
     UnsupportedProtocolError,
 )
-
-from .const import CONF_DEVICE_ID
 
 ERROR_MAP: list[tuple[type[Exception], str]] = [
     (UnsupportedProtocolError, "unsupported_family"),
@@ -52,7 +51,7 @@ def load_bundled_filemap(source: str = "bundled"):
     return load_json(path.read_text(), source=source)
 
 
-from pathlib import Path  # noqa: E402  (used above; kept next to the loader)
+from pathlib import Path
 
 
 def load_local_client(config: dict[str, Any]) -> DielleClient | None:
@@ -178,7 +177,7 @@ async def poll_device(config: dict[str, Any]) -> dict[str, Any]:
     try:
         local_cfg = dict(config)
         return await asyncio.wait_for(poll_local(local_cfg), timeout=8)
-    except (DielleError, asyncio.TimeoutError):
+    except (TimeoutError, DielleError):
         return await poll_cloud(config)
 
 
