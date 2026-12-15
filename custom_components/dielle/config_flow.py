@@ -78,7 +78,7 @@ class DielleConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
             if not errors and filemap_json:
                 try:
-                    from pydielle.filemap import load_json
+                    from .pydielle.filemap import load_json
 
                     fm = load_json(filemap_json, source="config_flow")
                     if user_input.get(CONF_FAMILY, "auto") == "auto":

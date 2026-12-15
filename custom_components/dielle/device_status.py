@@ -11,18 +11,17 @@ from __future__ import annotations
 import asyncio
 from typing import Any
 
-from pydielle.cloud import DielleCloudClient
-from pydielle.device import DielleClient
-from pydielle.exceptions import ConnectionError_ as LibConnectionError
-from pydielle.exceptions import (
+from .const import CONF_DEVICE_ID, MODE_CLOUD, MODE_LOCAL
+from .pydielle.cloud import DielleCloudClient
+from .pydielle.device import DielleClient
+from .pydielle.exceptions import ConnectionError_ as LibConnectionError
+from .pydielle.exceptions import (
     DielleError,
     FilemapValidationError,
     MalformedResponseError,
     ResponseTimeoutError,
     UnsupportedProtocolError,
 )
-
-from .const import CONF_DEVICE_ID, MODE_CLOUD, MODE_LOCAL
 
 ERROR_MAP: list[tuple[type[Exception], str]] = [
     (UnsupportedProtocolError, "unsupported_family"),
@@ -96,7 +95,7 @@ async def poll_cloud(config: dict[str, Any]) -> dict[str, Any]:
     info = snap.module_info or {}
     stato = mv.get("stato")
     errore = mv.get("errore")
-    from pydielle.models import ERROR_NAMES, STATE_NAMES, classify
+    from .pydielle.models import ERROR_NAMES, STATE_NAMES, classify
 
     condition = None
     if stato is not None and errore is not None:
@@ -154,7 +153,7 @@ async def send_power(config: dict[str, Any], turn_on: bool) -> None:
         client = load_local_client(config)
         if client is None:
             raise LibConnectionError("no local host configured")
-        from pydielle.protocols import get_adapter
+        from .pydielle.protocols import get_adapter
 
         client.adapter = get_adapter("2ways")
         async with client:

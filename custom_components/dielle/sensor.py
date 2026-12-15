@@ -132,8 +132,8 @@ async def async_setup_entry(hass, entry, async_add_entities):
     filemap_json = entry.data.get("filemap_json")
     if filemap_json:
         try:
-            from pydielle.capabilities import capabilities_from_filemap
-            from pydielle.filemap import load_json
+            from .pydielle.capabilities import capabilities_from_filemap
+            from .pydielle.filemap import load_json
 
             fm = load_json(filemap_json, source="ha")
             entities.extend(

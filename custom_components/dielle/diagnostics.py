@@ -33,7 +33,7 @@ async def async_get_config_entry_diagnostics(hass, entry) -> dict[str, Any]:
 
 def _pydielle_version() -> str:
     try:
-        import pydielle
+        from . import pydielle
 
         return pydielle.__version__
     except Exception:  # noqa: BLE001

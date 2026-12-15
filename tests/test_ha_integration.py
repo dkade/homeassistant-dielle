@@ -111,8 +111,13 @@ async def test_poll_device_with_simulator(simulator_factory, synthetic_filemap, 
 
 
 async def test_coordinator_categorises_errors(hass):
+    # import through the integration's vendored package (same module instances
+    # the runtime code uses — the repo src/ copy is a separate module instance)
     from custom_components.dielle.device_status import categorise_error
-    from pydielle.exceptions import ResponseTimeoutError, UnsupportedProtocolError
+    from custom_components.dielle.pydielle.exceptions import (
+        ResponseTimeoutError,
+        UnsupportedProtocolError,
+    )
 
     assert categorise_error(UnsupportedProtocolError("x")) == "unsupported_family"
     assert categorise_error(ResponseTimeoutError("x")) == "timeout"

@@ -26,8 +26,6 @@ __pycache__/
 # OS noise
 .DS_Store
 
-# HA integration build artefacts synced from src/
-custom_components/dielle/pydielle/
 __pycache__/
 
 # real device filemaps (proprietary)
