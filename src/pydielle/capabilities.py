@@ -90,11 +90,12 @@ def capabilities_from_filemap(fm: Filemap) -> list[ParameterCapability]:
         elif entry.cod_comando == COMANDO_MAINVALUES_LABEL:
             kind = "main_values"
         else:
-            kind = _classify(label)
-            if kind is None:
+            kind_v: str | None = _classify(label)
+            if kind_v is None:
                 if any(x in label.lower() for x in EXCLUDED_KEYWORDS):
                     continue  # safety/service registers: never exposed
-                kind = "parameter"  # vendor filemap register, no keyword match
+                kind_v = "parameter"  # vendor filemap register, no keyword match
+            kind = kind_v
         caps.append(
             ParameterCapability(
                 code=entry.comando,
