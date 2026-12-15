@@ -82,3 +82,11 @@ talks to the loopback simulator. Read-only live validation steps are in
 MIT — see LICENSE. Upstream projects were inspected for protocol facts only;
 no code was copied (licensing analysis in
 [research/docs/upstream-comparison.md](research/docs/upstream-comparison.md)).
+
+
+## Trademark notice
+
+"Dielle", the Dielle logo and the "fuoco tecnologico" wordmark are trademarks
+of Dielle S.p.A. This project is an independent, community-made Home
+Assistant integration and is not affiliated with, endorsed by or sponsored by
+Dielle S.p.A. The logo is used solely to identify the supported product line.
