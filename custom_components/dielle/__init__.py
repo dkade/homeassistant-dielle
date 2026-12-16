@@ -16,9 +16,32 @@ from .const import DOMAIN, PLATFORMS
 logger = logging.getLogger(__package__)
 
 
+STALE_NUMBER_UNIQUE_IDS = (
+    "_num_78_Potenza combustione",
+    "_num_85_Potenza riscaldamento",
+)
+
+
+async def _async_cleanup_orphan_entities(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Remove registry stubs left by the v0.1.6 number entities.
+
+    v0.1.6 exposed combustion/heating power as number entities; v0.1.7
+    replaced them with selects (1..5, Auto). Home Assistant keeps the old
+    number entities as unavailable stubs — remove them once.
+    """
+    from homeassistant.helpers import entity_registry as er
+
+    registry = er.async_get(hass)
+    for suffix in STALE_NUMBER_UNIQUE_IDS:
+        entity_id = registry.async_get_entity_id("number", DOMAIN, f"{entry.entry_id}{suffix}")
+        if entity_id is not None:
+            registry.async_remove(entity_id)
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     from .coordinator import DielleCoordinator
 
+    await _async_cleanup_orphan_entities(hass, entry)
     hass.data.setdefault(DOMAIN, {})
     coordinator = DielleCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()

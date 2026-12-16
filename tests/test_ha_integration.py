@@ -129,3 +129,21 @@ async def test_coordinator_categorises_errors(hass):
     assert categorise_error(UnsupportedProtocolError("x")) == "unsupported_family"
     assert categorise_error(ResponseTimeoutError("x")) == "timeout"
     assert categorise_error(RuntimeError("x")) == "unknown"
+
+
+async def test_orphan_number_cleanup(hass):
+    """v0.1.6 number stubs (combustion/heating) are removed from the registry."""
+    from homeassistant.helpers import entity_registry as er
+
+    from custom_components.dielle import _async_cleanup_orphan_entities
+
+    registry = er.async_get(hass)
+    registry.async_get_or_create("number", "dielle", "e1_num_78_Potenza combustione")
+    registry.async_get_or_create("number", "dielle", "e1_num_85_Potenza riscaldamento")
+
+    class E:
+        entry_id = "e1"
+
+    await _async_cleanup_orphan_entities(hass, E())
+    assert registry.async_get_entity_id("number", "dielle", "e1_num_78_Potenza combustione") is None
+    assert registry.async_get_entity_id("number", "dielle", "e1_num_85_Potenza riscaldamento") is None
