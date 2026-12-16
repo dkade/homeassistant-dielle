@@ -179,7 +179,7 @@ class DielleCloudClient:
             except Exception as err:  # noqa: BLE001 - unknown record types are skipped
                 logger.debug("skipping unparseable record: %s", err)
                 continue
-            values.append({"type": rec.record_type, "extra": rec.extra})
+            values.append({"type": rec.record_type, "extra": rec.extra, "raw": raw})
             if rec.record_type == "main_values":
                 main = rec.extra
             elif rec.record_type == "state_info_81":

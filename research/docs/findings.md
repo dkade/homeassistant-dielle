@@ -297,3 +297,17 @@ exhaust cooling 318 -> 308 -> 272 -> 237 -> 202 -> 168 C over ~10 minutes.
 Both control frames are now hardware-validated:
   ON  05040000 -> check-up -> ignition -> run (liv_pot 1 -> 6)
   OFF 05050000 -> extinguishing -> (off after cooldown)
+
+
+### Write-frame validation (2026-12-16, device-verified)
+
+Grammar: 2WC write = "05" + record[:6] + value(4 hex) + record[10:] (the
+last-read record with the value replaced) — validated live via the cloud
+command API on the Zefiro 70:
+- setpoint 12005a: 20 -> 21 C: 0512005a0015000a00280000000100000000; the
+  next realTime poll showed 12005a0015000a... (restored to 20).
+- combustion power 0e016c: 6 -> 5: 050e016c00050001000600000001016c0007;
+  confirmed in realTime (restored to 6).
+Heating power 0e023f uses the same record layout (same grammar).
+HA number entities: Target room temperature, Combustion power,
+Heating power — three allowlisted writable registers only.

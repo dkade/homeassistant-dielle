@@ -302,3 +302,18 @@ def get_adapter(family: str) -> ProtocolAdapter:
     from ..exceptions import UnsupportedProtocolError
 
     raise UnsupportedProtocolError(f"unknown protocol family: {family!r}")
+
+
+def build_write_frame(record: str, value: int) -> str:
+    """Build a 2WC write frame from the last-read record with a new value.
+
+    Verified grammar (upstream 4heatlite `_record_frame`; consistent with the
+    app's cached records, findings.md §13): opcode 05 + record[:6] (register)
+    + value (4 hex) + record[10:] (the rest of the read record unchanged).
+
+    Device-validated on the Zefiro 70 (2026-12-15): setpoint 20->21 and
+    combustion power 6->5 both took effect in the next realTime poll.
+    """
+    if len(record) < 12:
+        raise MalformedResponseError(f"record too short to build a write frame: {record!r}")
+    return f"05{record[:6]}{int(value) & 0xFFFF:04x}{record[10:]}"

@@ -108,7 +108,11 @@ async def poll_local(config: dict[str, Any]) -> dict[str, Any]:
                     if not values:
                         continue
                     rec = values[0]
-                    extras[label] = {"type": rec.record_type, "fields": rec.extra or {"valore": rec.value}}
+                    extras[label] = {
+                        "type": rec.record_type,
+                        "fields": rec.extra or {"valore": rec.value},
+                        "raw": rec.raw if isinstance(rec.raw, str) else None,
+                    }
             except DielleError:
                 pass
         base = {
@@ -158,7 +162,11 @@ async def poll_cloud(config: dict[str, Any]) -> dict[str, Any]:
         label = entry.cod_comando or entry.comando
         if label in ("519_MAINVALUES", "80_Stato", "79_Errore", "518_INFO81"):
             continue  # already exposed as core entities
-        base["extras"][label] = {"type": rec.get("type"), "fields": rec.get("extra", {})}
+        base["extras"][label] = {
+            "type": rec.get("type"),
+            "fields": rec.get("extra", {}),
+            "raw": rec.get("raw"),
+        }
     return base
 
 
@@ -211,3 +219,29 @@ async def send_power(config: dict[str, Any], turn_on: bool) -> None:
     if client is None:
         raise LibConnectionError("auto mode power control requires cloud credentials")
     await client.command(config[CONF_DEVICE_ID], comando)
+
+
+async def send_write(config: dict[str, Any], frame_hex: str) -> None:
+    """Send one 2WC write frame (opcode 05 + record with the new value).
+
+    Only called from number entities for the three allowlisted writable
+    registers. Cloud/auto modes send through the vendor command API (the
+    local server may be closed after cloud interaction); local mode sends
+    directly over TCP.
+    """
+    mode = config.get("connection_mode", "auto")
+    comando = ["2WC", "1", frame_hex]
+    if mode in ("cloud", "auto"):
+        client = load_cloud_client(config)
+        if client is None:
+            raise LibConnectionError("writes in cloud/auto mode require cloud credentials")
+        await client.command(config[CONF_DEVICE_ID], comando)
+        return
+    client = load_local_client(config)
+    if client is None:
+        raise LibConnectionError("no local host configured")
+    from .pydielle.protocols import get_adapter
+
+    client.adapter = get_adapter("2ways")
+    async with client:
+        await client._pool.request(client.host, client.port, f'["2WC","1","{frame_hex}"]')

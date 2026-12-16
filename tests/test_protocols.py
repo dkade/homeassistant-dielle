@@ -174,3 +174,25 @@ class TestAdapterFactory:
 
         with pytest.raises(UnsupportedProtocolError):
             get_adapter("misterways")
+
+
+class TestWriteFrame:
+    """Write frame grammar (device-validated 2026-12-15: setpoint 20->21)."""
+
+    def test_setpoint(self):
+        from pydielle.protocols import build_write_frame
+
+        rec = "12005a0014000a00280000000100000000"
+        assert build_write_frame(rec, 21) == "0512005a0015000a00280000000100000000"
+
+    def test_combustion_power(self):
+        from pydielle.protocols import build_write_frame
+
+        rec = "0e016c00060001000600000001016c0007"
+        assert build_write_frame(rec, 5) == "050e016c00050001000600000001016c0007"
+
+    def test_short_record_rejected(self):
+        from pydielle.protocols import build_write_frame
+
+        with pytest.raises(MalformedResponseError):
+            build_write_frame("1200", 20)
