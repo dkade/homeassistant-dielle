@@ -32,9 +32,10 @@ logger = logging.getLogger(__package__)
 # explicit allowlist: label (filemap cod_comando) -> (display name, kind)
 WRITABLE_LABELS: dict[str, tuple[str, str]] = {
     "98_Termostato Ambiente": ("Target room temperature", "temperature"),
-    "78_Potenza combustione": ("Combustion power", "level"),
-    "85_Potenza riscaldamento": ("Heating power", "level"),
 }
+# the power registers (0e/016c combustion, 0e/023f heating) use a menu of
+# levels: 1..max-1 manual plus the max value as AUTO — exposed as select
+# entities in select.py, not as numbers.
 
 
 class DielleNumber(CoordinatorEntity, NumberEntity):

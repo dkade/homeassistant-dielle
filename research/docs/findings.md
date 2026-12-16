@@ -311,3 +311,13 @@ command API on the Zefiro 70:
 Heating power 0e023f uses the same record layout (same grammar).
 HA number entities: Target room temperature, Combustion power,
 Heating power — three allowlisted writable registers only.
+
+
+### Power-level semantics confirmed (2026-12-16)
+
+Filemap gest_potenze[0..1] (030E016C combustion, 030E023F heating): auto='1';
+app services.js traducilinguapotenzamenu(valore, max, auto=1):
+  if (valore == max) return "Auto"; else manual.
+So manual = min..max-1 = 1..5, max (6) = AUTO. The controller/app menu is
+"1..5, AUTO". HA exposes these as select entities (options "1".."5","Auto"),
+not numbers; the setpoint remains a number (10..40 C step 1).

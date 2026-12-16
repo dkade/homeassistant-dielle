@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "dielle"
-PLATFORMS = ["sensor", "binary_sensor", "switch", "number"]
+PLATFORMS = ["sensor", "binary_sensor", "switch", "number", "select"]
 
 CONF_FAMILY = "protocol_family"
 CONF_FILEMAP_JSON = "filemap_json"
