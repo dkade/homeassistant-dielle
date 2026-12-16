@@ -287,3 +287,13 @@ room 15 C. Matches the official app's "Run Mode" display exactly.
 All main_values/info81/exhaust/room records decode correctly with pydielle.
 The burn cycle continues (researcher heating the house); OFF frame
 validation deferred until the researcher stops the stove.
+
+
+### OFF-frame validation (2026-12-15, evening)
+
+Command ['2WC','1','05050000'] via POST /api/devices/command -> HTTP 200.
+Within 20 s: stato 5 (run) -> 7 (extinguishing), errore 0, power level 1,
+exhaust cooling 318 -> 308 -> 272 -> 237 -> 202 -> 168 C over ~10 minutes.
+Both control frames are now hardware-validated:
+  ON  05040000 -> check-up -> ignition -> run (liv_pot 1 -> 6)
+  OFF 05050000 -> extinguishing -> (off after cooldown)
