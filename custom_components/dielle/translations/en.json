@@ -42,16 +42,31 @@
   },
   "entity": {
     "sensor": {
-      "temp_princ": "Room temperature",
-      "temp_sec": "Secondary temperature",
-      "condition": "Operating condition",
-      "state": "Controller state",
-      "error": "Alarm",
-      "alarm": "Alarm active",
-      "power": "Power"
+      "temp_princ": {
+        "name": "Room temperature"
+      },
+      "temp_sec": {
+        "name": "Secondary temperature"
+      },
+      "condition": {
+        "name": "Operating condition"
+      },
+      "state": {
+        "name": "Controller state"
+      },
+      "error": {
+        "name": "Alarm"
+      }
     },
     "binary_sensor": {
-      "alarm": "Alarm active"
+      "alarm": {
+        "name": "Alarm active"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Power"
+      }
     }
   }
 }
