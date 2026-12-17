@@ -3,19 +3,17 @@
     "step": {
       "user": {
         "title": "Dielle / 4Heat controller",
-        "description": "Configure local read-only monitoring. The controller must be reachable on your LAN. A model filemap is optional; without one only basic status entities are created.",
+        "description": "Configure the Dielle pellet stove integration. Connection mode: cloud (D-Connect account), local (LAN TCP) or auto (local first, cloud fallback).",
         "data": {
           "host": "Controller IP address",
           "port": "TCP port",
           "device_id": "Device id (optional, used as the stable identifier)",
-          "protocol_family": "Protocol family",
           "filemap_json": "Model filemap (JSON, optional)",
           "validate_now": "Test the connection now (one read-only poll)",
           "connection_mode": "Connection mode (auto: LAN first, cloud fallback)",
           "email": "Dielle account email",
           "password": "Dielle account password"
-        },
-        "data_fields_note": "Cloud mode works even when the module LAN server is closed."
+        }
       },
       "init": {
         "title": "Dielle options",
