@@ -120,7 +120,7 @@ class DielleFilemapSensor(CoordinatorEntity, SensorEntity):
         super().__init__(coordinator)
         self._cap = cap
         self._attr_unique_id = f"{entry.entry_id}_fm_{cap.code}"
-        self._attr_name = _pretty_label(cap.label)
+        self._attr_name = cap.name or _pretty_label(cap.label)
         unit = cap.unit
         if unit in ("°C", "C"):
             self._attr_device_class = SensorDeviceClass.TEMPERATURE

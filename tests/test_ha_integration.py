@@ -147,3 +147,28 @@ async def test_orphan_number_cleanup(hass):
     await _async_cleanup_orphan_entities(hass, E())
     assert registry.async_get_entity_id("number", "dielle", "e1_num_78_Potenza combustione") is None
     assert registry.async_get_entity_id("number", "dielle", "e1_num_85_Potenza riscaldamento") is None
+
+
+async def test_power_switch_optimistic_state():
+    """After a toggle the switch shows the optimistic value until the device agrees."""
+    import time
+
+    from custom_components.dielle.switch import DiellePowerSwitch
+
+    class C:
+        data = {"condition": "off"}
+
+        def async_add_listener(self, *a):
+            return lambda: None
+
+    class E:
+        entry_id = "e1"
+        data = {"device_id": "d"}
+
+    sw = DiellePowerSwitch(C(), E())
+    assert sw.is_on is False
+    sw._pending = True
+    sw._pending_until = time.monotonic() + 60
+    assert sw.is_on is True
+    sw._pending_until = time.monotonic() - 1  # expired: falls back to reported
+    assert sw.is_on is False

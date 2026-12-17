@@ -35,3 +35,4 @@ strict = false
 "custom_components/dielle/pydielle/**" = ["ALL"]
 "tests/conftest.py" = ["RUF012"]
 "tests/test_live_validated.py" = ["RUF012"]
+"tests/test_ha_integration.py" = ["RUF012"]

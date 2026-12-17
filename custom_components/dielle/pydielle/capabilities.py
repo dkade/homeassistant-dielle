@@ -24,6 +24,7 @@ class ParameterCapability:
     min_value: float | None
     max_value: float | None
     kind: str  # allowlist class, see ALLOWLIST
+    name: str | None = None  # English display name (filemap descrizione_en)
 
 
 # Parameter label classes we consider safe monitoring. Labels come from the
@@ -102,6 +103,7 @@ def capabilities_from_filemap(fm: Filemap) -> list[ParameterCapability]:
                 min_value=entry.min,
                 max_value=entry.max,
                 kind=kind,
+                name=(entry.labels.get("en") or None),
             )
         )
     return caps

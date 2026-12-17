@@ -20,12 +20,14 @@ No other register is writable through the integration: this list is fixed.
 from __future__ import annotations
 
 import logging
+import time
 
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.const import UnitOfTemperature
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
+from .optimistic import PENDING_TTL_S, schedule_refreshes
 
 logger = logging.getLogger(__package__)
 
@@ -55,6 +57,9 @@ class DielleNumber(CoordinatorEntity, NumberEntity):
             "name": f"Dielle {entry.data.get('device_id') or entry.data.get('host')}",
             "manufacturer": "Dielle",
         }
+        self._pending: float | None = None
+        self._pending_until = 0.0
+        self._timers: list = []
 
     def _record(self) -> dict | None:
         data = self.coordinator.data or {}
@@ -62,12 +67,20 @@ class DielleNumber(CoordinatorEntity, NumberEntity):
 
     @property
     def native_value(self) -> float | None:
+        if self._pending is not None and time.monotonic() < self._pending_until:
+            return self._pending
         rec = self._record()
         if not rec:
             return None
         fields = rec.get("fields", {})
         value = fields.get("valore")
         return float(value) if value is not None else None
+
+    def _handle_coordinator_update(self) -> None:
+        rec = self._record()
+        if self._pending is not None and rec and rec.get("fields", {}).get("valore") == self._pending:
+            self._pending = None
+        super()._handle_coordinator_update()
 
     @property
     def native_min_value(self) -> float:
@@ -97,8 +110,22 @@ class DielleNumber(CoordinatorEntity, NumberEntity):
 
         frame = build_write_frame(rec["raw"], round(value))
         logger.debug("writing %s -> %s (%s)", self._label, value, frame)
-        await send_write(self.coordinator.entry.data, frame)
-        await self.coordinator.async_request_refresh()
+        self._pending = float(round(value))
+        self._pending_until = time.monotonic() + PENDING_TTL_S
+        self.async_write_ha_state()
+        try:
+            await send_write(self.coordinator.entry.data, frame)
+        except Exception:
+            self._pending = None
+            self.async_write_ha_state()
+            raise
+        schedule_refreshes(self.hass, self.coordinator, self._timers)
+
+    async def async_will_remove_from_hass(self) -> None:
+        for cancel in self._timers:
+            cancel()
+        self._timers.clear()
+        await super().async_will_remove_from_hass()
 
 
 async def async_setup_entry(hass, entry, async_add_entities):

@@ -10,11 +10,13 @@ selects. Write frame = 05 + record[:6] + value(4 hex) + record[10:]
 from __future__ import annotations
 
 import logging
+import time
 
 from homeassistant.components.select import SelectEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
+from .optimistic import PENDING_TTL_S, schedule_refreshes
 
 logger = logging.getLogger(__package__)
 
@@ -38,6 +40,9 @@ class DiellePowerSelect(CoordinatorEntity, SelectEntity):
             "name": f"Dielle {entry.data.get('device_id') or entry.data.get('host')}",
             "manufacturer": "Dielle",
         }
+        self._pending: str | None = None
+        self._pending_until = 0.0
+        self._timers: list = []
 
     def _record(self) -> dict | None:
         data = self.coordinator.data or {}
@@ -54,8 +59,7 @@ class DiellePowerSelect(CoordinatorEntity, SelectEntity):
         manual = [str(v) for v in range(low, high)]  # 1..max-1
         return [*manual, "Auto"]
 
-    @property
-    def current_option(self) -> str | None:
+    def _reported(self) -> str | None:
         rec = self._record()
         if not rec:
             return None
@@ -66,6 +70,17 @@ class DiellePowerSelect(CoordinatorEntity, SelectEntity):
         if int(value) >= high:
             return "Auto"
         return str(int(value))
+
+    @property
+    def current_option(self) -> str | None:
+        if self._pending is not None and time.monotonic() < self._pending_until:
+            return self._pending
+        return self._reported()
+
+    def _handle_coordinator_update(self) -> None:
+        if self._pending is not None and self._reported() == self._pending:
+            self._pending = None
+        super()._handle_coordinator_update()
 
     async def async_select_option(self, option: str) -> None:
         from .device_status import send_write
@@ -78,8 +93,22 @@ class DiellePowerSelect(CoordinatorEntity, SelectEntity):
         value = high if option == "Auto" else int(option)
         frame = build_write_frame(rec["raw"], value)
         logger.debug("writing %s -> %s (%s)", self._label, option, frame)
-        await send_write(self.coordinator.entry.data, frame)
-        await self.coordinator.async_request_refresh()
+        self._pending = option
+        self._pending_until = time.monotonic() + PENDING_TTL_S
+        self.async_write_ha_state()
+        try:
+            await send_write(self.coordinator.entry.data, frame)
+        except Exception:
+            self._pending = None
+            self.async_write_ha_state()
+            raise
+        schedule_refreshes(self.hass, self.coordinator, self._timers)
+
+    async def async_will_remove_from_hass(self) -> None:
+        for cancel in self._timers:
+            cancel()
+        self._timers.clear()
+        await super().async_will_remove_from_hass()
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
