@@ -164,10 +164,15 @@ async def async_setup_entry(hass, entry, async_add_entities):
         from .pydielle.filemap import load_json
 
         fm = load_json(get_filemap_text(entry.data), source="ha")
+        # registers already exposed as core sensors are skipped to avoid
+        # duplicates (e.g. the filemap "Room temperature" register duplicates
+        # the 0310 main-block room temperature sensor)
+        core_names = {"room temperature"}
         entities.extend(
             DielleFilemapSensor(coordinator, entry, cap)
             for cap in capabilities_from_filemap(fm)
             if cap.kind not in ("state", "error", "main_values")
+            and (cap.name or "").lower() not in core_names
         )
     except Exception as err:  # noqa: BLE001 - a malformed filemap must not break setup
         logger.warning("filemap entities skipped: %s", err)
