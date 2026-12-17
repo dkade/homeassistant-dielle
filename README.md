@@ -45,11 +45,19 @@ API (`wifi4heat.azurewebsites.net`) the app uses.
   combustion tuning, network provisioning, firmware operations, arbitrary
   register writes.
 
-## Installation (Home Assistant)
+## Installation (Home Assistant Marketplace)
 
-1. HACS → ⋮ → **Custom repositories** →
-   `https://github.com/dkade/homeassistant-dielle` → category **Integration**.
-2. Install **Dielle**, restart Home Assistant.
+Home Assistant 2026.11 and newer installs custom integrations through the
+**Marketplace** (replacing HACS).
+
+[![Open your Home Assistant instance and open the Marketplace custom repositories page.](https://my.home-assistant.io/badges/marketplace_repositories.svg)](https://my.home-assistant.io/redirect/marketplace_repositories/)
+
+1. Open **Marketplace** (Settings → Devices & services → Marketplace) and
+   add the custom repository
+   `https://github.com/dkade/homeassistant-dielle` — or press the
+   **My link** button above, which opens the custom-repositories page of
+   your instance and lets you add the URL from a link.
+2. Find **Dielle** in the Marketplace search and install it.
 3. Settings → Devices & services → **Add integration** → Dielle.
 4. Fill in the form:
    - **Connection mode**: `auto`, `cloud` or `local`.
