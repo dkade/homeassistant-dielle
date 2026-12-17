@@ -42,6 +42,7 @@ MAIN_SENSORS = [
 ]
 
 CONDITION_SENSOR = SensorSpec("condition", "Operating condition", None, None, None)
+POWER_LEVEL_SENSOR = SensorSpec("power_level", "Power level", None, None, "measurement")
 STATE_SENSOR = SensorSpec("state", "Controller state", None, None, None)
 ERROR_SENSOR = SensorSpec("error", "Alarm", None, None, None)
 
@@ -94,6 +95,21 @@ class DielleErrorSensor(DielleSensor):
     @property
     def native_value(self):
         return (self.coordinator.data or {}).get("error_name")
+
+
+class DiellePowerLevelSensor(DielleSensor):
+    """Running power level from the module-info record (liv_pot; '0' = off)."""
+
+    @property
+    def native_value(self):
+        info = (self.coordinator.data or {}).get("info81") or {}
+        value = info.get("liv_pot")
+        if value is None:
+            return None
+        try:
+            return int(value)
+        except (TypeError, ValueError):
+            return value
 
 
 def _pretty_label(label: str) -> str:
@@ -156,6 +172,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
         DielleConditionSensor(coordinator, entry, CONDITION_SENSOR),
         DielleStateSensor(coordinator, entry, STATE_SENSOR),
         DielleErrorSensor(coordinator, entry, ERROR_SENSOR),
+        DiellePowerLevelSensor(coordinator, entry, POWER_LEVEL_SENSOR),
     ]
     # model sensors: user-provided filemap, else the bundled Zefiro 70 profile
     try:
@@ -168,11 +185,29 @@ async def async_setup_entry(hass, entry, async_add_entities):
         # duplicates (e.g. the filemap "Room temperature" register duplicates
         # the 0310 main-block room temperature sensor)
         core_names = {"room temperature"}
+        skip_kinds = ("state", "error", "main_values", "module_info")
+
+        def _skip(cap) -> bool:
+            if cap.kind in skip_kinds:
+                return True
+            if (cap.name or "").lower() in core_names:
+                return True
+            # registers with no description in the filemap: raw code only
+            return cap.name is None and cap.label == cap.code
+
+        from homeassistant.helpers import entity_registry as er
+
+        registry = er.async_get(hass)
+        for cap in capabilities_from_filemap(fm):
+            if _skip(cap):
+                # remove entity-registry leftovers for registers no longer exposed
+                eid = registry.async_get_entity_id("sensor", DOMAIN, f"{entry.entry_id}_fm_{cap.code}")
+                if eid is not None:
+                    registry.async_remove(eid)
         entities.extend(
             DielleFilemapSensor(coordinator, entry, cap)
             for cap in capabilities_from_filemap(fm)
-            if cap.kind not in ("state", "error", "main_values")
-            and (cap.name or "").lower() not in core_names
+            if not _skip(cap)
         )
     except Exception as err:  # noqa: BLE001 - a malformed filemap must not break setup
         logger.warning("filemap entities skipped: %s", err)
